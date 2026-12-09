@@ -1,0 +1,21 @@
+index.html
+  s_de49f2e036a26f::t_7b40da2c706ecd 208,237,241
+gen_site.py
+  s_de49f2e036a26f::t_7b40da2c706ecd 293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "35a7ac4afe4e2a7bfc2f1ef901ce13b024242869",
+  "prompts": {},
+  "sessions": {
+    "s_de49f2e036a26f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8e8fab42-e711-4e91-86d0-a77e9c86701a",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
