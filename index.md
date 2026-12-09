@@ -66,6 +66,13 @@
 | `Can Generative Retrievers Learn Semantic IDs Without Forgetting How to Speak?.pdf` | University of Glasgow | 2026 | 搜索 | 学术 | generative retrieval, semantic IDs, catastrophic forgetting, language ability, continual learning |
 | `Do Multilingual Encoders Produce Language-Consistent Semantic IDs?.pdf` | Amazon / Rutgers | 2026 | 推荐 | 工业 | semantic IDs, multilingual encoder, language consistency, generative retrieval, cross-lingual |
 | `Exploring Bottom-Up Clustering for Creating Semantic IDs.pdf` | Cornell | 2026 | 搜索 | 学术 | semantic IDs, bottom-up clustering, generative retrieval, identifier construction, codebook |
+| `PAT: Popularity-Aware Tokenization for Generative Recommendation.pdf` | 浙大 | 2026 | 推荐 | 学术 | popularity-aware tokenization, generative recommendation, token-level popularity bias, quantization, exposure fairness |
+| `Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation.pdf` | 华东师大 / 蚂蚁 | 2026 | 推荐 | 工业 | semantic IDs, residual quantization, coarse-to-fine hierarchy, diffusion quantization, code stability |
+| `Item Representations Matter: Bridging Hard Semantic IDs and Soft Prototype Mixtures for Generative Retrieval.pdf` | Meta / Texas A&M | 2026 | 推荐 | 工业 | semantic IDs, soft prototype mixtures, hard vs soft codes, generative retrieval, continuous representations |
+| `IDs That Mean Something: A Hands-On Tutorial on Semantic IDs for Recommender Systems.pdf` | 华为爱尔兰 / UCD | 2026 | 推荐 | 工业 | semantic IDs, item tokenization, recommender systems, hands-on tutorial, generative recommendation |
+| `SIDRec: End-to-End Semantic ID Representation and Modeling for Recommendation.pdf` | 港理工 / 电子科大 | 2026 | 推荐 | 学术 | end-to-end semantic ID, representation learning, objective alignment, generative recommendation, discriminative recommendation |
+| `Beyond Semantic IDs: Atomic Creator Tokens for Large-Scale Generative Recommendation.pdf` | Meta | 2026 | 推荐 | 工业 | atomic creator tokens, semantic IDs, cold-start creator recommendation, large-scale generation, quantization bottleneck |
+| `SPAR: Stepwise Personalized Autoregressive Recommendation with Prefix-Balanced Semantic IDs.pdf` | 电子科大 / 中科大 | 2026 | 推荐 | 学术 | prefix-balanced semantic IDs, stepwise personalization, autoregressive decoding, branch selection, generative recommendation |
 
 ## 2. 生成式骨干 与 Scaling
 
@@ -106,6 +113,10 @@
 | `Disentangling Paradigm, Identifier, and Decoding in Generative Retrieval.pdf` | Artefact Research Center | 2026 | 搜索 | 学术 | generative retrieval, diffusion decoder, identifier design, decoding, disentangled study |
 | `Training with Missed Targets in Generative Recommendation: Separating Supervision from Probability Competition.pdf` | 浙大 | 2026 | 推荐 | 学术 | missed targets, reranker training, supervision vs probability competition, generative recommendation |
 | `HELIX: Purified and Unified - Rethinking Feature Interaction and Sequence Modeling for Large-Scale Recommendation.pdf` | 字节（国际电商） | 2026 | 推荐 | 工业 | feature interaction, sequence modeling, unified architecture, scaling-law slope, large-scale recommendation |
+| `Bidirectional Across Items, Sequential Within IDs: Hierarchy-Preserving Masked Discrete Diffusion for Generative Recommendation.pdf` | Meta / UIUC | 2026 | 推荐 | 工业 | masked discrete diffusion, bidirectional across items, hierarchical semantic IDs, hierarchy-preserving, generative recommendation |
+| `Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents.pdf` | Pinterest | 2026 | 推荐 | 工业 | weight coding, LLM agents, direct weight edits, web-scale recommender evolution, model editing |
+| `LoopGR: Parameter-Efficient Scaling for Generative Recommendation via Recurrent Depth.pdf` | 中山大学 / 腾讯 | 2026 | 推荐 | 工业 | parameter-efficient scaling, recurrent depth, generative recommendation, shared layers, inference cost |
+| `TransX Technical Report: Scaling Sequence Transduction for Recommendation.pdf` | LinkedIn | 2026 | 推荐 | 工业 | sequence transduction, scaling, behavior memory, candidate-conditioned fusion, industrial recommendation, infrastructure |
 
 ## 3. 生成式检索 / 排序方法
 
@@ -162,6 +173,12 @@
 | `Learning Multiresolution Relevance for Hierarchical Generative Retrieval.pdf` | 北京航空 / 美团 | 2026 | 搜索 | 工业 | hierarchical generative retrieval, multiresolution relevance, semantic identifiers, tree decoding, ranking |
 | `Learning Better Reasoning for Generative Recommendation with Semantic IDs.pdf` | Emory / Microsoft / Cornell | 2026 | 推荐 | 工业 | generative recommendation, reasoning, semantic IDs, reinforcement learning, next-item generation |
 | `Decision-Oriented Recommendation Reranking: An Empirical Study of Jev.pdf` | SMU / Meta | 2026 | 推荐 | 工业 | recommendation reranking, decision-oriented model, Jev, LLM reranker, quality-efficiency tradeoff |
+| `BAD: Backtracking Autoregressive Decoding in Generative Recommendation.pdf` | 浙大 / 阿里 | 2026 | 推荐 | 工业 | backtracking decoding, autoregressive generation, generative recommendation, beam search, semantic IDs |
+| `LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation.pdf` | 港科大 / Trip.com | 2026 | 推荐 | 工业 | parallel decoding, multi-intent, language-aligned semantic IDs, generative recommendation, beam-free decoding |
+| `Speculative Decoding for Semantic-ID-Based Generative Recommendations.pdf` | Etsy | 2026 | 推荐 | 工业 | speculative decoding, semantic IDs, generative recommendation, exact top-K, inference acceleration |
+| `Better Rankers, Worse Retrievers: The Hidden Cost of RL Post-Training in Generative Recommendation.pdf` | 港科大 / Trip.com | 2026 | 推荐 | 工业 | RL post-training, SFT, generative recommendation, recall degradation, list length, hidden cost |
+| `ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through Item Reachability.pdf` | 阿里国际 / 南开 | 2026 | 推荐 | 工业 | long-tail retrieval, item reachability, semantic IDs, parallel SID, generative recommendation |
+| `ZeroGR: Filtering-First Constrained Decoding for Generative Recommendation.pdf` | 港大 / 北大 / 快手 | 2026 | 推荐 | 工业 | constrained decoding, filtering-first, semantic IDs, generative recommendation, valid item filtering |
 
 ## 4. LLM4Rec 与对齐
 
@@ -237,6 +254,13 @@
 | `ReMem: Rethinking Perception and Memory in Long-Context Recommendation Agents.pdf` | 港理工 / NTU | 2026 | 推荐 | 学术 | recommendation agents, perception, memory, long-context, RecAgents |
 | `AgentWebRec: Compact Evidence Fusion over the Agent Web for Personalized Recommendation.pdf` | 北航 / 港科大 | 2026 | 推荐 | 学术 | LLM agent, agent web, evidence fusion, personalized recommendation, privacy |
 | `MATE: Adaptive Long- and Short-Term User Memory for LLM-Based Recommendation.pdf` | Yonsei | 2026 | 推荐 | 学术 | LLM-based recommendation, user memory, long-short term, adaptive memory, personalization |
+| `AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence.pdf` | 小红书 / 人大 | 2026 | 推荐 | 工业 | agentic recommendation, self-improving, decision competence, multi-agent, experience learning |
+| `Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation.pdf` | 人大 / 腾讯 | 2026 | 推荐 | 工业 | preference optimization, critical branch, LLM-based recommendation, semantic IDs, SID hierarchy |
+| `Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation.pdf` | 天津大学 / 河海大学 | 2026 | 推荐 | 学术 | decision LLM, autoregressive semantic ID, generative recommendation, prefix disambiguation, ranking signal |
+| `Beyond Post-hoc Rationales: Improving Reasoning SFT for LLM-based Recommendation.pdf` | 中科大 / 快手 | 2026 | 推荐 | 工业 | reasoning SFT, chain-of-thought, LLM-based recommendation, semantic IDs, rationale quality |
+| `More Than a Score: Reinforcement Learning with Verbalized Feedback for Generative Recommendation.pdf` | 腾讯 / 新加坡国立 / 香港中文 | 2026 | 推荐 | 工业 | reinforcement learning, verbalized feedback, generative recommendation, LLM alignment, user simulator |
+| `Do Recommenders Need to Think in Words? Latent Reasoning for Efficient LLM-Based Recommendation.pdf` | 腾讯 | 2026 | 推荐 | 工业 | latent reasoning, chain-of-thought, LLM-based recommendation, efficient inference, training-time supervision |
+| `Personalized LLM Recommendation with Semantic IDs: Autoregressive Beam Search vs. Multi-Token Prediction.pdf` | Netflix | 2026 | 推荐 | 工业 | LLM recommender, semantic IDs, autoregressive beam search, multi-token prediction, industrial scale |
 
 ## 5. 长序列建模
 
@@ -250,6 +274,10 @@
 | `KuaFu: Compressing Long User Behavior into Understanding at Billion Scale.pdf` | 腾讯 | 2026 | 推荐 | 工业 | long user behavior, billion-scale, behavior compression, user understanding, industrial |
 | `DP-Rec: Towards Dynamic Patching for Efficient Long-Sequence Recommendation.pdf` | Capital One | 2026 | 推荐 | 工业 | long-sequence recommendation, dynamic patching, adaptive computation, efficiency, transformer |
 | `MuSeR: Scalable Long-sequence Recommendation with Multi-interest Modeling.pdf` | 百度 / 香港城市大学 / 香港中文大学 | 2026 | 推荐 | 工业 | long-sequence recommendation, multi-interest modeling, scalability, industrial A/B, user behavior |
+| `RecMem: Recurrent Memory Compression for Long-Sequence Generative Recommendation.pdf` | 上交 / 阿里 | 2026 | 推荐 | 工业 | recurrent memory compression, long-sequence recommendation, fixed memory slots, generative recommendation, lifelong learning |
+| `PFA: Attention Can Be Progressively Focused in Long-Sequence Generative Recommendation.pdf` | 阿里国际 / 浙大 | 2026 | 推荐 | 工业 | progressive attention focusing, long-sequence generative recommendation, sparse attention, inference latency, beam search |
+| `T-RoPE: Time-Aware Rotary Position Embedding for Sequential Recommendation.pdf` | Shopify / MIT | 2026 | 推荐 | 工业 | time-aware RoPE, positional encoding, sequential recommendation, temporal signals, generative recommendation |
+| `Preference-Drift-Aware Subsequence Learning and Hierarchical Context Fusion for Long-Sequence Generative Recommendation.pdf` | 东北大学 / 腾讯 | 2026 | 推荐 | 工业 | preference drift, subsequence learning, hierarchical context fusion, long-sequence recommendation, generative recommendation |
 
 ## 6. 工业落地系统
 
@@ -274,6 +302,11 @@
 | `KUAISHOU Explorer LLM-Rec Challenge 2026: Reasoning Generative Recommendation.pdf` | 快手 | 2026 | 推荐 | 工业 | challenge, reasoning generative recommendation, benchmark, LLM-Rec, competition |
 | `OneTrans-V2: Unifying Retrieval, Pre-rank, and Fine-rank with One Transformer in Industrial Recommender.pdf` | 字节 | 2026 | 推荐 | 工业 | unified transformer, retrieval+pre-rank+fine-rank, industrial recommender, cascade, sequence encoding |
 | `UNIQUE: A Unified Retrieval and Ranking System for Large-Scale Feed Recommendation.pdf` | 北航 / 百度 | 2026 | 推荐 | 工业 | unified retrieval+ranking, feed recommendation, industrial, latency, cascading |
+| `MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services.pdf` | 美团 | 2026 | 推荐 | 工业 | spatio-temporal generative recommendation, geospatial SID, local-life services, Meituan, industrial deployment |
+| `Generative Search and Recommendation at Shopify.pdf` | Shopify | 2026 | 推荐 | 工业 | generative search and recommendation, SID-LLM, semantic IDs, multi-token prediction, industrial deployment |
+| `Towards Reliable, Scalable, and Value-Aligned Generative Recommendation for Large-Scale Advertising.pdf` | 快手 | 2026 | 推荐 | 工业 | generative recommendation, large-scale advertising, semantic IDs, value alignment, Kuaishou deployment |
+| `PailitaoMMSearch2.0 Technical Report: Scaling Generative Retrieval to Unified End-to-End Multimodal Search.pdf` | 阿里 | 2026 | 搜索 | 工业 | generative retrieval, multimodal search, unified end-to-end, scaling, industrial e-commerce |
+| `RedMall: Generative Recommendation for Large-Scale E-commerce.pdf` | 小红书 / 同济 | 2026 | 推荐 | 工业 | generative recommendation, hierarchical SIDs, sparse MoE, session-wise RL, large-scale e-commerce |
 
 ## 7. 多模态推荐
 
@@ -289,6 +322,10 @@
 | `OpticalRec: Unified Optical Vision-Language Representation for Multimodal Recommendation.pdf` | UCSD / 阿里 / UIUC / 港理工 / 港中文 / TAMU | 2026 | 推荐 | 工业 | multimodal recommendation, vision-language, optical representation, unified encoding, item semantics |
 | `Efficient Multimodal Generative Recommendation with Latent Narrative Reasoning.pdf` | 腾讯微信 / 港理工 | 2026 | 推荐 | 工业 | multimodal generative recommendation, latent narrative reasoning, semantic IDs, episodic content, efficiency |
 | `AdaM-Rec: Adaptive Modality Routing for Multimodal Recommendation.pdf` | Queensland / 阿里 / 东南 / Adelaide | 2026 | 推荐 | 工业 | multimodal recommendation, adaptive modality routing, dynamic fusion, MoE, efficiency |
+| `Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation.pdf` | 北邮 / 快手 | 2026 | 推荐 | 工业 | multimodal generative recommendation, reciprocal critique, revocable decoding, late fusion, semantic IDs |
+| `Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation.pdf` | 字节 / 腾讯 / 国科大 | 2026 | 推荐 | 工业 | cross-modal retrieval, semantic tokenization, semantic IDs, multimodal, residual quantization |
+| `CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation.pdf` | 腾讯 / 国科大 | 2026 | 推荐 | 工业 | multimodal generative recommendation, modality utility, semantic-ID diffusion, catalog-conditioned, counterfactual supervision |
+| `RoFiGR: Coarse Routing, Fine Refinement via Level-Adaptive Distillation in Multimodal Generative Recommendation.pdf` | 北邮 / 快手 | 2026 | 推荐 | 工业 | multimodal generative recommendation, coarse routing, fine refinement, level-adaptive distillation, semantic IDs |
 
 ## 8. 基础设施 / 基础模型
 
@@ -313,6 +350,9 @@
 | `Efficient Inference for Large Language Model-based Generative Recommendation.pdf` | 新加坡国立 / 清华 | 2024 | 通用 | 学术 | generative recommendation, speculative decoding, top-K verification, draft model alignment, inference acceleration |
 | `ReAct: Synergizing Reasoning and Acting in Language Models.pdf` | Princeton / Google | 2022 | 通用 | 学术 | ReAct, reasoning+acting, tool use, LLM agents, prompting |
 | `Tree of Thoughts: Deliberate Problem Solving with Large Language Models.pdf` | Princeton / Google DeepMind | 2023 | 通用 | 学术 | tree of thoughts, deliberate search, planning, LLM reasoning, self-evaluation |
+| `RecoGEM: A Serving System for Production-Scale Generative Recommendation.pdf` | 港大 / 快手 / 人大 | 2026 | 推荐 | 工业 | serving system, production-scale generative recommendation, decoding latency, system design, industrial deployment |
+| `LEGIT: Live Eligibility Gating over Identifier Tries for Constrained Decoding of Heterogeneous Pages.pdf` | Uber | 2026 | 搜索 | 工业 | constrained decoding, identifier tries, live eligibility gating, generative recommendation, search pages |
+| `USDB: Scaling Storage for Next-Generation Recommender Systems at ByteDance.pdf` | 字节 / 南洋理工 | 2026 | 推荐 | 工业 | sequence storage, recommender systems, LSM compaction, ByteDance, streaming and batch |
 
 ## 9. CTR 训练 / 工程
 
@@ -327,6 +367,7 @@
 | `Optimizing Effective Training Time for Large-Scale Recommendation Systems.pdf` | Meta | 2026 | 推荐 | 工业 | training time, lifecycle overhead, accelerator utilization, large-scale recommendation, infrastructure |
 | `Calibrating Reproduced Claims in Recommender Systems.pdf` | University of Gothenburg | 2026 | 推荐 | 学术 | reproducibility, claim calibration, evaluation, recommender systems, empirical study |
 | `Generate What You Can Trust: Content Credibility in Generative Recommenders.pdf` | UTS / NYU Abu Dhabi | 2026 | 推荐 | 学术 | content credibility, generative recommendation, semantic IDs, trustworthiness, reliability |
+| `Optimize the Cob, Then the Kernel: Optimizing Beam Search for Generative Recommendation Inference.pdf` | 华为 | 2026 | 推荐 | 工业 | beam search inference, generative recommendation, KV cache, tree attention, serving optimization |
 
 ---
 

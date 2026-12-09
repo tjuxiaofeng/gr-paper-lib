@@ -552,8 +552,21 @@ opt_org = options([o for o, _ in orgs_sorted], '全部机构')
 opt_year = options(years_sorted, '全部年份')
 
 # 统计卡（年份跨度按升序取端点）
-yr_span = ('%s–%s' % (years_asc[0], years_asc[-1])) if years_asc else '-'
-year_span_txt = ('%s 至 %s' % (years_asc[0], years_asc[-1])) if years_asc else '未知'
+# 年份跨度带月份：从 arXiv id YYMM 取最早/最晚
+_ym = []
+for _p in papers:
+    _m = re.search(r'abs/(\d{2})(\d{2})\.', _p.get('arxiv') or '')
+    if _m:
+        _yy, _mm = int(_m.group(1)), int(_m.group(2))
+        if 1 <= _mm <= 12:
+            _ym.append((_yy, _mm))
+if _ym:
+    _lo, _hi = min(_ym), max(_ym)
+    yr_span = '20%02d.%02d–20%02d.%02d' % (_lo[0], _lo[1], _hi[0], _hi[1])
+    year_span_txt = '20%02d.%02d 至 20%02d.%02d' % (_lo[0], _lo[1], _hi[0], _hi[1])
+else:
+    yr_span = ('%s–%s' % (years_asc[0], years_asc[-1])) if years_asc else '-'
+    year_span_txt = ('%s 至 %s' % (years_asc[0], years_asc[-1])) if years_asc else '未知'
 stat_html = (
     '<div><b>%d</b><span>篇论文</span></div>'
     '<div><b>%d</b><span>个分类</span></div>'
