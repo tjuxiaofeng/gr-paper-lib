@@ -934,19 +934,16 @@ HTML = '''<!DOCTYPE html>
 
   __PIPE__
 
-  <div class="grid three">
-    <div class="card"><h3>任务 × 年份</h3>__C_CY_TASK__</div>
+  <div class="grid">
     <div class="card"><h3>学术 / 工业 × 年份</h3>__C_CY_TYPE__</div>
     <div class="card"><h3>分类 × 年份</h3>__C_CY__</div>
   </div>
 
-  <div class="grid three">
+  <div class="grid">
     <div class="card"><h3>机构 Top 12</h3>__C_ORG__</div>
-    <div class="card"><h3>任务 · 学术 / 工业 分布</h3>__C_TT__</div>
     <div class="card"><h3>分类占比</h3>__C_DONUT__</div>
   </div>
 
-  <div class="card" style="margin-top:16px"><h3>月度趋势（按 arXiv 提交月，近 30 个月）</h3>__MONTHLY__</div>
   <div class="grid">
     <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
     <div class="card"><h3>机构 × 分类</h3>__HEAT__</div>
@@ -1363,12 +1360,9 @@ HTML = (HTML
         .replace('__C_YEAR2__', charts['year'])
         .replace('__C_ORG__', charts['org'])
         .replace('__C_CY__', stacked_svg())
-        .replace('__C_CY_TASK__', stacked_svg('task', ['推荐', '搜索', '推荐+搜索', '通用', '—'], TASK_COLOR, task_count))
         .replace('__C_CY_TYPE__', stacked_svg('type', ['工业', '学术', '—'], TYPE_COLOR, type_count))
-        .replace('__C_TT__', charts['tt'])
         .replace('__C_DONUT__', donut_svg())
         .replace('__PIPE__', pipe_html())
-        .replace('__MONTHLY__', monthly_svg())
         .replace('__KWC__', kw_cloud())
         .replace('__HEAT__', heat_html())
         .replace('__OPT_TASK__', opt_task)
