@@ -797,6 +797,7 @@ HTML = '''<!DOCTYPE html>
   .legend .lg b{color:#33415c}
   .empty{color:#9aa5bd;font-size:12px;padding:10px 0}
   .filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+  .filters.second{margin-top:0;margin-bottom:10px}
   select,input{font-size:13px;padding:8px 10px;border:1px solid #d6dced;border-radius:8px;
                background:#fff;color:#1f2a44;outline:none}
   select:focus,input:focus{border-color:#8fb0f5;box-shadow:0 0 0 3px rgba(79,124,243,.12)}
@@ -935,14 +936,17 @@ HTML = '''<!DOCTYPE html>
 
   __PIPE__
 
-  <div class="grid three">
+  <div class="grid">
     <div class="card"><h3>学术 / 工业 × 年份</h3>__C_CY_TYPE__</div>
     <div class="card"><h3>分类 × 年份</h3>__C_CY__</div>
-    <div class="card"><h3>分类占比</h3>__C_DONUT__</div>
   </div>
 
-  <div class="grid three">
+  <div class="grid">
+    <div class="card"><h3>分类占比</h3>__C_DONUT__</div>
     <div class="card"><h3>机构 Top 12</h3>__C_ORG__</div>
+  </div>
+
+  <div class="grid">
     <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
     <div class="card"><h3>机构 × 分类</h3>__HEAT__</div>
   </div>
@@ -955,6 +959,8 @@ HTML = '''<!DOCTYPE html>
     <select id="f_org">__OPT_ORG__</select>
     <select id="f_year">__OPT_YEAR__</select>
     <select id="f_venue">__OPT_VENUE__</select>
+  </div>
+  <div class="filters second">
     __NEWTOGGLE__
     <label class="sw" title="只看已收藏"><input type="checkbox" id="ffav">只看收藏</label>
     <button id="randbtn" type="button" title="随机看一篇">随机一篇</button>
