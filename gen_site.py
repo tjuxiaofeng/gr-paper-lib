@@ -1186,6 +1186,7 @@ HTML = '''<!DOCTYPE html>
   }
 
   [q,ftask,ftype,fc,fo,fy,fvenue].forEach(function(el){ if(el){ el.addEventListener('input',apply); el.addEventListener('change',apply); } });
+  var _ffav = document.getElementById('ffav'); if (_ffav) _ffav.addEventListener('change', apply);
   if (fnew) fnew.addEventListener('change', apply);
   if (clr) clr.addEventListener('click', function(){
     q.value=''; ftask.value=''; ftype.value=''; fc.value=''; fo.value=''; fy.value=''; if(fvenue)fvenue.value='';
