@@ -820,8 +820,8 @@ HTML = '''<!DOCTYPE html>
   .yr{color:#7a869f;white-space:nowrap}
   .note{color:#43506b;font-size:12.5px;line-height:1.55}
   .au{color:#43506b;font-size:12.5px;line-height:1.5}
-  .venue{font-size:11.5px;color:#6b7794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vtx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .venue{font-size:11.5px;color:#6b7794}
+  .vtx{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
   .orgclick{cursor:pointer;border-bottom:1px dashed #b9c4dc}
   .orgclick:hover{color:#2f6fed}
   .chipwrap{display:inline-flex;flex-wrap:wrap;gap:5px}
