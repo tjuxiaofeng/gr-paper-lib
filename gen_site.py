@@ -849,8 +849,8 @@ HTML = '''<!DOCTYPE html>
   .favbtn{color:#c2c9d6;font-size:15px;text-decoration:none;line-height:1}
   .favbtn.on{color:#f2a900}
   .favbtn:hover{color:#f2a900;text-decoration:none}
-  #randbtn,#csvbtn,#biballbtn,#favexport,#favimport{font-size:13px;padding:8px 12px;border:1px solid #d6dced;border-radius:8px;background:#fff;color:#4a5878;cursor:pointer}
-  #randbtn:hover,#csvbtn:hover,#biballbtn:hover,#favexport:hover,#favimport:hover{border-color:#8fb0f5;color:#2f6fed}
+  #randbtn,#favexport,#favimport{font-size:13px;padding:8px 12px;border:1px solid #d6dced;border-radius:8px;background:#fff;color:#4a5878;cursor:pointer}
+  #randbtn:hover,#favexport:hover,#favimport:hover{border-color:#8fb0f5;color:#2f6fed}
   tr.hide{display:none}
   tr.prow{cursor:pointer}
   tr.prow .ttl::before{content:"▸";display:inline-block;width:14px;color:#a7b2cc;font-size:11px}
@@ -960,8 +960,6 @@ HTML = '''<!DOCTYPE html>
     __NEWTOGGLE__
     <label class="sw" title="只看已收藏"><input type="checkbox" id="ffav">只看收藏</label>
     <button id="randbtn" type="button" title="随机看一篇">随机一篇</button>
-    <button id="csvbtn" type="button" title="导出当前筛选为 CSV">导出CSV</button>
-    <button id="biballbtn" type="button" title="导出当前筛选为 BibTeX">导出BibTeX</button>
     <button id="favexport" type="button" title="导出收藏清单为 JSON（可换设备导入）">导出收藏</button>
     <button id="favimport" type="button" title="从 JSON 导入收藏">导入收藏</button>
     <input type="file" id="favfile" accept="application/json,.json" style="display:none">
@@ -1288,24 +1286,6 @@ HTML = '''<!DOCTYPE html>
     var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); try{URL.revokeObjectURL(a.href);}catch(e){} }, 120);
   }
-  function csvCell(x){ x = (x==null?'':''+x); return '"' + x.replace(/"/g,'""') + '"'; }
-  var cb = document.getElementById('csvbtn');
-  if (cb) cb.addEventListener('click', function(){
-    var rows = [['标题','机构','年份','会议','任务','类型','分类','作者','arXiv','PDF']];
-    visRows().forEach(function(tr){
-      var link = tr.querySelector('td.links a'); var pdf = link ? link.getAttribute('href') : '';
-      var org = ((tr.querySelector('[data-l="机构"]')||{}).textContent||'').trim();
-      rows.push([tr.getAttribute('data-title'), org, tr.getAttribute('data-year'), tr.getAttribute('data-venue'),
-                 tr.getAttribute('data-task'), tr.getAttribute('data-type'), tr.getAttribute('data-cat'),
-                 tr.getAttribute('data-authors'), tr.getAttribute('data-arxiv'), pdf]);
-    });
-    dl('gr-paper-lib.csv', rows.map(function(r){ return r.map(csvCell).join(','); }).join(String.fromCharCode(13,10)), 'text/csv;charset=utf-8');
-  });
-  var bb = document.getElementById('biballbtn');
-  if (bb) bb.addEventListener('click', function(){
-    dl('gr-paper-lib.bib', visRows().map(function(tr){ return bibtex(tr); }).join(String.fromCharCode(10,10)) + String.fromCharCode(10), 'text/plain;charset=utf-8');
-  });
-
   function refreshStars(){
     Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(fb){
       var f = fb.getAttribute('data-file');
