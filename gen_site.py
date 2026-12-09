@@ -613,7 +613,14 @@ HTML = '''<!DOCTYPE html>
   .hero h1{margin:0 0 8px;font-size:29px;font-weight:800;letter-spacing:.5px;
            text-shadow:0 2px 14px rgba(10,20,50,.6)}
   .hero .sub{opacity:.84;font-size:13.5px;line-height:1.6}
-  .hero .herohint{margin-top:16px;font-size:12px;color:#a7bcf0;opacity:.95}
+  .hero .sig{margin-top:16px;display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#cdd9f5;font-style:italic;letter-spacing:.6px;opacity:.97}
+  .hero .sig .sig-txt{text-shadow:0 1px 6px rgba(10,20,50,.5)}
+  .hero .gf{position:relative;width:48px;height:20px;overflow:hidden;display:inline-block}
+  .hero .gf-run,.hero .gf-rice{position:absolute;top:0;font-size:16px;line-height:20px}
+  .hero .gf-run{left:0;animation:gfan 1.7s ease-in-out infinite}
+  .hero .gf-rice{right:0;animation:ricebob 1.7s ease-in-out infinite}
+  @keyframes gfan{0%{transform:translateX(0) scaleX(1)}42%{transform:translateX(27px) scaleX(1)}50%{transform:translateX(27px) scaleX(-1)}92%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+  @keyframes ricebob{0%,42%{transform:translateY(0)}50%,62%{transform:translateY(-4px) rotate(-10deg)}100%{transform:translateY(0)}}
   .stat{display:flex;gap:30px;margin-top:20px;flex-wrap:wrap}
   .stat b{font-size:30px;font-weight:800;display:block;line-height:1.15}
   .stat span{font-size:12px;opacity:.82}
@@ -740,7 +747,7 @@ HTML = '''<!DOCTYPE html>
       <h1>生成式搜推论文库</h1>
       <div class="sub">统计 __NPAPERS__ 篇论文 · __YEARSPAN__ · 定期更新</div>
       <div class="stat">__STAT__</div>
-      <div class="herohint">悬停 / 点击右侧漂浮的模型名 → 跳到对应论文</div>
+      <div class="sig"><span class="gf"><span class="gf-run">🏃</span><span class="gf-rice">🍚</span></span><span class="sig-txt">吃饭是一种享受</span></div>
     </div>
   </div>
 
