@@ -518,7 +518,7 @@ def row_html(p):
             '<td data-l="任务" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="学术/工业" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="分类" class="ctr"><span class="tag tagc" style="color:%s;background:%s22">%s</span></td>'
-            '<td data-l="说明" class="note">%s</td>'
+            '<td data-l="作者" class="au">%s</td>'
             '<td data-l="链接" class="links ctr">%s</td>'
             '</tr>'
             % (p['pid'], esc(p['cat']), esc(orgkey), esc(p['year']), esc(p['task']),
@@ -529,7 +529,7 @@ def row_html(p):
                tc, tc, esc(p['task']),
                yc, yc, esc(p['type']),
                cc, cc, esc(p['cat']),
-               esc(p['note']), ''.join(links)))
+               esc(au), ''.join(links)))
 
 # 明细清单排序：年份倒序(2026 最上) → 分类顺序
 _cat_idx = {c: i for i, c in enumerate(cats_present)}
@@ -664,6 +664,7 @@ HTML = '''<!DOCTYPE html>
   .tagc{white-space:normal;overflow-wrap:anywhere;max-width:100%}
   .yr{color:#7a869f;white-space:nowrap}
   .note{color:#43506b;font-size:12.5px;line-height:1.55}
+  .au{color:#43506b;font-size:12.5px;line-height:1.5}
   tr.hide{display:none}
   tr.prow{cursor:pointer}
   tr.prow .ttl::before{content:"▸";display:inline-block;width:14px;color:#a7b2cc;font-size:11px}
@@ -781,7 +782,7 @@ HTML = '''<!DOCTYPE html>
       <th class="sortable" data-sort="task">任务 <span class="arw"></span></th>
       <th class="sortable" data-sort="type">学术/工业 <span class="arw"></span></th>
       <th class="sortable" data-sort="cat">分类 <span class="arw"></span></th>
-      <th>说明</th><th>链接</th></tr></thead>
+      <th>作者</th><th>链接</th></tr></thead>
     <tbody id="tb">__ROWS__</tbody>
   </table>
 
@@ -915,10 +916,10 @@ HTML = '''<!DOCTYPE html>
     return out;
   }
   function mark(tr, s){
-    var tw = tr.querySelector('.ttl'), nw = tr.querySelector('.note');
-    var t1 = tr.getAttribute('data-title') || '', t2 = tr.getAttribute('data-notes') || '';
+    var tw = tr.querySelector('.ttl'), aw = tr.querySelector('.au');
+    var t1 = tr.getAttribute('data-title') || '', a1 = tr.getAttribute('data-authors') || '';
     if (tw) tw.innerHTML = hlSpan(t1, s);
-    if (nw) nw.innerHTML = hlSpan(t2, s);
+    if (aw) aw.innerHTML = hlSpan(a1, s);
   }
   var sortKey = null, sortDir = 1;
   function val(tr, k){
