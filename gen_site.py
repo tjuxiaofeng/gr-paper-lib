@@ -27,6 +27,12 @@ def tex2uni(s):
     s = re.sub(r'\$([^$]+)\$', r'\1', s)
     return s
 
+def fmt_authors(s):
+    parts = [x.strip() for x in (s or '').split(',') if x.strip()]
+    if len(parts) <= 12:
+        return ', '.join(parts)
+    return ', '.join(parts[:12]) + ', et al.'
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data') if os.path.isdir(os.path.join(HERE, 'data')) else '/tmp'
 SRC = os.path.join(HERE, 'index.md')
@@ -248,12 +254,9 @@ def abs_block(p):
     """每篇论文后的可展开行：英文作者 + 英文摘要 + 中文翻译。"""
     en = (ABS_EN.get(p['file']) or '').strip()
     zh = (ABS_ZH.get(p['file']) or '').strip()
-    au = (AUTHORS.get(p['file']) or '').strip()
-    if not en and not zh and not au:
+    if not en and not zh:
         return ''
     body = ''
-    if au:
-        body += '<div class="absau"><span class="abslbl">Authors</span>%s</div>' % esc(au)
     if en:
         body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
@@ -518,7 +521,7 @@ def row_html(p):
     blob = (p['title'] + ' ' + p['note'] + ' ' + p['org'] + ' ' + p['cat'] + ' '
             + p['task'] + ' ' + p['type'] + ' ' + AUTHORS.get(p['file'], '')).lower()
     orgkey = '|' + '|'.join(p['orgUnits']) + '|'
-    au = AUTHORS.get(p['file'], '')
+    au = fmt_authors(AUTHORS.get(p['file'], ''))
     tc = TASK_COLOR.get(p['task'], '#8a8f9e')
     yc = TYPE_COLOR.get(p['type'], '#8a8f9e')
     cc = CAT_COLOR.get(p['cat'], '#4f7cf3')
