@@ -290,7 +290,7 @@ def abs_block(p):
                          % (esc(k), esc(k)) for k in kws)
         body += '<div class="absline"><span class="abslbl">关键词</span><span class="chipwrap">%s</span></div>' % kchips
     if p.get('venue'):
-        body += '<div class="absline"><span class="abslbl">会议</span><span class="vsr">%s</span></div>' % venue_disp(p['venue'])
+        body += '<div class="absline"><span class="abslbl">会议</span><span class="vsr">%s</span></div>' % esc(p['venue'])
     if en:
         body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
