@@ -11,6 +11,8 @@ import os
 import sys
 import html
 from urllib.parse import quote
+import datetime as _dt
+import subprocess as _sp
 
 _SUP = {'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','+':'\u207a','-':'\u207b','n':'\u207f','k':'\u1d4f'}
 _GREEK = {'alpha':'\u03b1','beta':'\u03b2','gamma':'\u03b3','delta':'\u03b4','theta':'\u03b8','lambda':'\u03bb','mu':'\u03bc','nu':'\u03bd','pi':'\u03c0','sigma':'\u03c3','omega':'\u03c9'}
@@ -42,7 +44,7 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else 'full'
 
 esc = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 
-lines = open(SRC, encoding='utf-8').read().split('\n')
+lines = open(SRC, encoding='utf-8').read().split(chr(10))
 
 papers = []
 arxiv = {}          # 编号 -> url
@@ -250,18 +252,50 @@ for _f in (os.path.join(DATA, 'authors_A.json'), os.path.join(DATA, 'authors_B.j
     except Exception:
         pass
 
+def _norm_title(s):
+    return re.sub(r'[^0-9a-z\u4e00-\u9fff]+', '', str(s).lower())
+
+# 会议(venue)：从 cand_*.json 的 title->venue 映射（很多条其实带 venue，之前没展示）
+VENUE_MAP = {}
+for _vf in ['cand_final.json','cand_merged_AC.json','cand_A.json','cand_B.json','cand_C.json']:
+    _vp = os.path.join(DATA, _vf)
+    if not os.path.isfile(_vp):
+        continue
+    try:
+        _vd = json.load(open(_vp, encoding='utf-8'))
+    except Exception:
+        continue
+    if isinstance(_vd, list):
+        for _x in _vd:
+            if isinstance(_x, dict) and _x.get('title') and _x.get('venue'):
+                VENUE_MAP.setdefault(_norm_title(_x['title']), str(_x['venue']).strip())
+for _p in papers:
+    _p['venue'] = VENUE_MAP.get(_norm_title(_p['title']), '')
+
 def abs_block(p):
-    """每篇论文后的可展开行：英文作者 + 英文摘要 + 中文翻译。"""
+    """可展开行：作者 chips(可点作者聚合) + 关键词 chips(可点搜索) + 会议 + 英文摘要 + 中文翻译。"""
     en = (ABS_EN.get(p['file']) or '').strip()
     zh = (ABS_ZH.get(p['file']) or '').strip()
-    if not en and not zh:
-        return ''
+    au_full = AUTHORS.get(p['file'], '')
     body = ''
+    if au_full:
+        chips = ''.join('<a class="achip" data-q="%s" href="javascript:void(0)">%s</a>'
+                        % (esc(a.strip()), esc(a.strip())) for a in au_full.split(',') if a.strip())
+        body += '<div class="absline"><span class="abslbl">作者</span><span class="chipwrap">%s</span></div>' % chips
+    kws = [x.strip() for x in re.split(r'[,，|]', p.get('note') or '') if x.strip()]
+    if kws:
+        kchips = ''.join('<a class="kchip" data-q="%s" href="javascript:void(0)">%s</a>'
+                         % (esc(k), esc(k)) for k in kws)
+        body += '<div class="absline"><span class="abslbl">关键词</span><span class="chipwrap">%s</span></div>' % kchips
+    if p.get('venue'):
+        body += '<div class="absline"><span class="abslbl">会议</span>%s</div>' % esc(p['venue'])
     if en:
         body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
         body += '<div class="abslbl">摘要 (中文)</div><div class="abszh">%s</div>' % esc(tex2uni(zh))
-    return ('<tr class="absrow"><td colspan="8"><div class="absbox">%s</div></td></tr>' % body)
+    if not body:
+        return ''
+    return ('<tr class="absrow"><td colspan="9"><div class="absbox">%s</div></td></tr>' % body)
 
 # ---------------------------------------------------------------- 统计
 def count_by(key):
@@ -518,10 +552,12 @@ def row_html(p):
     else:
         links.append('<span class="nolink" title="未登记在线链接">无链接</span>')
     links.append('<a href="#" class="bibbtn" title="复制 BibTeX">BibTeX</a>')
+    links.append('<a href="#" class="favbtn" data-file="%s" title="收藏/取消收藏">&#9734;</a>' % esc(p['file']))
     blob = (p['title'] + ' ' + p['note'] + ' ' + p['org'] + ' ' + p['cat'] + ' '
-            + p['task'] + ' ' + p['type'] + ' ' + AUTHORS.get(p['file'], '')).lower()
+            + p['task'] + ' ' + p['type'] + ' ' + AUTHORS.get(p['file'], '') + ' ' + (p.get('venue') or '')).lower()
     orgkey = '|' + '|'.join(p['orgUnits']) + '|'
     au = fmt_authors(AUTHORS.get(p['file'], ''))
+    org1 = (p['orgUnits'][0] if p.get('orgUnits') else p['org'])
     tc = TASK_COLOR.get(p['task'], '#8a8f9e')
     yc = TYPE_COLOR.get(p['type'], '#8a8f9e')
     cc = CAT_COLOR.get(p['cat'], '#4f7cf3')
@@ -529,10 +565,11 @@ def row_html(p):
             if (p['added'] and p['added'] == LATEST_ADD) else '')
     return ('<tr class="prow" id="row-%d" data-cat="%s" data-org="%s" data-year="%s" data-task="%s" '
             'data-type="%s" data-s="%s" data-title="%s" data-notes="%s" data-authors="%s" '
-            'data-arxiv="%s" data-added="%s">'
+            'data-arxiv="%s" data-added="%s" data-venue="%s">'
             '<td data-l="标题"><div class="ttl">%s%s</div></td>'
-            '<td data-l="机构" class="ctr">%s</td>'
+            '<td data-l="机构" class="ctr"><span class="orgclick" data-q="%s">%s</span></td>'
             '<td data-l="年份" class="yr ctr">%s</td>'
+            '<td data-l="会议" class="ctr venue">%s</td>'
             '<td data-l="任务" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="学术/工业" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="分类" class="ctr"><span class="tag tagc" style="color:%s;background:%s22">%s</span></td>'
@@ -541,9 +578,9 @@ def row_html(p):
             '</tr>'
             % (p['pid'], esc(p['cat']), esc(orgkey), esc(p['year']), esc(p['task']),
                esc(p['type']), esc(blob), esc(p['title']), esc(p['note']), esc(au),
-               esc(p['arxiv'] or ''), esc(p['added']),
+               esc(p['arxiv'] or ''), esc(p['added']), esc(p['venue'] or ''),
                newb, esc(p['title']),
-               esc(p['org']), esc(p['year']),
+               esc(org1), esc(p['org']), esc(p['year']), esc(p['venue'] or '—'),
                tc, tc, esc(p['task']),
                yc, yc, esc(p['type']),
                cc, cc, esc(p['cat']),
@@ -568,6 +605,8 @@ opt_type = options([t for t in ['工业', '学术', '—'] if t in type_count], 
 opt_cat = options(cats_present, '全部分类')
 opt_org = options([o for o, _ in orgs_sorted], '全部机构')
 opt_year = options(years_sorted, '全部年份')
+_venue_list = sorted({p.get('venue') for p in papers if p.get('venue')})
+opt_venue = options(_venue_list, '全部会议')
 
 # 统计卡（年份跨度按升序取端点）
 # 年份跨度带月份：从 arXiv id YYMM 取最早/最晚
@@ -607,12 +646,110 @@ data = json.dumps([{'title': p['title'], 'org': p['org'], 'year': p['year'],
                     'cat': p['cat'], 'note': p['note'], 'file': p['file'],
                     'arxiv': p['arxiv']} for p in papers], ensure_ascii=False)
 
+# ---------------------------------------------------------------- 批次B 可视化
+def pipe_html():
+    stages = cats_present
+    if not stages:
+        return ''
+    abbr = ['SID','骨干','检索','LLM','长序','工业','多模','基建','CTR']
+    boxes = []
+    for i, c in enumerate(stages):
+        lab = abbr[i] if i < len(abbr) else re.sub(r'[（(].*', '', c)
+        boxes.append('<a class="pipestage" data-facet="cat" data-val="%s" title="%s">%s</a>'
+                     % (esc(c), esc(c), esc(lab)))
+    return '<div class="pipe"><span class="pipetip">pipeline</span>' + \
+           '<span class="parrow">→</span>'.join(boxes) + '</div>'
+
+def monthly_svg():
+    ymc = {}
+    for p in papers:
+        m = re.search(r'abs/(\d{2})(\d{2})\.', p.get('arxiv') or '')
+        if m:
+            y = 2000 + int(m.group(1)); mo = int(m.group(2))
+            if 1 <= mo <= 12:
+                ymc[(y, mo)] = ymc.get((y, mo), 0) + 1
+    if not ymc:
+        return '<div class="empty">无数据（无 arXiv 月份信息）</div>'
+    maxy, maxm = max(ymc)
+    def madd(y, m, k):
+        idx = y*12 + (m-1) + k
+        return idx//12, idx % 12 + 1
+    months = [madd(maxy, maxm, k) for k in range(-29, 1)]
+    vals = [ymc.get(mo, 0) for mo in months]
+    mx = max(vals) or 1
+    W, H = 1080, 190; padL, padR, padT, padB = 30, 10, 12, 26
+    plotW = W - padL - padR; plotH = H - padT - padB
+    step = plotW / len(months); bw = max(step*0.64, 1.6)
+    g = []
+    for i in range(0, mx+1, max(1, mx//4)):
+        yy = padT + plotH - plotH*i/mx
+        g.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#eef1f7"/>' % (padL, yy, W-padR, yy))
+    for i, (mo, v) in enumerate(zip(months, vals)):
+        cx = padL + step*i + step/2; h = v/mx*plotH
+        g.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#4f7cf3" rx="1">'
+                 '<title>%04d-%02d: %d 篇</title></rect>' % (cx-bw/2, padT+plotH-h, bw, max(h, 0.6), mo[0], mo[1], v))
+        if i % 3 == 0:
+            g.append('<text x="%.1f" y="%d" font-size="9" fill="#9aa5bd" text-anchor="middle">%02d/%02d</text>'
+                     % (cx, H-9, mo[1], mo[0] % 100))
+    return ('<svg viewBox="0 0 %d %d" class="chart" preserveAspectRatio="xMidYMid meet">%s</svg>'
+            % (W, H, ''.join(g)))
+
+def kw_cloud():
+    freq = {}
+    for p in papers:
+        for k in re.split(r'[,，|]', p.get('note') or ''):
+            k = k.strip().lower()
+            if len(k) >= 3 and not k.isdigit():
+                freq[k] = freq.get(k, 0) + 1
+    items = sorted(freq.items(), key=lambda kv: -kv[1])[:48]
+    if not items:
+        return '<div class="empty">无数据</div>'
+    mx = items[0][1]
+    spans = []
+    for k, v in items:
+        fs = 11 + round(9 * v / mx)
+        col = '#2f6fed' if v >= mx*0.55 else '#4a5878'
+        spans.append('<a class="kwcloud" data-q="%s" href="javascript:void(0)" style="font-size:%dpx;color:%s" '
+                     'title="%d 篇">%s</a>' % (esc(k), fs, col, v, esc(k)))
+    return '<div class="kwcloud-wrap">%s</div>' % ' '.join(spans)
+
+def heat_html():
+    top = [o for o, _ in orgs_sorted[:12]]
+    cats = cats_present
+    if not top or not cats:
+        return '<div class="empty">无数据</div>'
+    abbr = ['SID','骨干','检索','LLM','长序','工业','多模','基建','CTR']
+    lab = {c: (abbr[i] if i < len(abbr) else c) for i, c in enumerate(cats)}
+    mat = {}
+    for p in papers:
+        for u in set(p['orgUnits']):
+            if u in top:
+                mat[(u, p['cat'])] = mat.get((u, p['cat']), 0) + 1
+    mx = max(mat.values()) if mat else 1
+    mx = mx or 1
+    head = '<tr><th class="horg"></th>' + ''.join('<th title="%s">%s</th>' % (esc(c), esc(lab[c])) for c in cats) + '</tr>'
+    body = ''
+    for o in top:
+        cells = ''
+        for c in cats:
+            v = mat.get((o, c), 0); a = v/mx
+            bg = ('rgba(79,124,243,%.3f)' % (0.08 + 0.72*a)) if v else '#f4f6fb'
+            col = '#fff' if a > 0.5 else '#33415c'
+            cells += ('<td class="heatcell" data-org="%s" data-cat="%s" style="background:%s;color:%s" '
+                      'title="%s × %s：%d 篇">%s</td>' % (esc(o), esc(c), bg, col, esc(o), esc(c), v, v or ''))
+        body += '<tr><th class="horg" title="%s">%s</th>%s</tr>' % (esc(o), esc(o), cells)
+    return '<table class="heat"><thead>%s</thead><tbody>%s</tbody></table>' % (head, body)
+
+
 HTML = '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生成式搜推论文库</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <style>
   *{box-sizing:border-box}
   html{overflow-y:scroll;scrollbar-gutter:stable}
@@ -683,6 +820,37 @@ HTML = '''<!DOCTYPE html>
   .yr{color:#7a869f;white-space:nowrap}
   .note{color:#43506b;font-size:12.5px;line-height:1.55}
   .au{color:#43506b;font-size:12.5px;line-height:1.5}
+  .venue{font-size:11.5px;color:#6b7794;white-space:nowrap}
+  .orgclick{cursor:pointer;border-bottom:1px dashed #b9c4dc}
+  .orgclick:hover{color:#2f6fed}
+  .chipwrap{display:inline-flex;flex-wrap:wrap;gap:5px}
+  .achip,.kchip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid #d6dced;color:#33507e;background:#f4f7ff}
+  .achip:hover,.kchip:hover{background:#e6eeff;border-color:#a9c0f0}
+  .kchip{background:#f5f2ff;border-color:#e0d6f5;color:#5a4a8a}
+  .absline{font-size:12.5px;color:#33415c;margin:0 0 10px;line-height:1.9}
+  .buildbar{margin-top:26px;text-align:center;color:#95a0b8;font-size:11.5px}
+  .pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:16px;
+        background:#fff;border:1px solid #eaeef7;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,40,90,.06)}
+  .pipe .pipetip{font-size:11px;color:#95a0b8;margin-right:6px;letter-spacing:1px}
+  .pipe .parrow{color:#c2c9d6;font-size:12px;margin:0 2px}
+  .pipestage{font-size:12px;padding:4px 11px;border-radius:20px;background:#eef3ff;color:#2f5fd0;
+             border:1px solid #d7e2fb;white-space:nowrap;transition:background .15s}
+  .pipestage:hover{background:#dbe6ff;text-decoration:none}
+  .kwcloud-wrap{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:baseline;line-height:1.5}
+  .kwcloud{text-decoration:none;cursor:pointer;font-weight:600}
+  .kwcloud:hover{text-decoration:underline}
+  .heat{width:100%;border-collapse:collapse;font-size:11.5px}
+  .heat th,.heat td{border:1px solid #eef1f7;padding:3px 5px;text-align:center}
+  .heat thead th{background:#f7f9fd;color:#6b7794;font-weight:600}
+  .heat .horg{text-align:right;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;
+              font-weight:500;color:#4a5878;background:#fafbff}
+  .heat .heatcell{cursor:pointer;border-radius:2px;min-width:26px;font-variant-numeric:tabular-nums}
+  .heat .heatcell:hover{outline:2px solid #2f6fed}
+  .favbtn{color:#c2c9d6;font-size:15px;text-decoration:none;line-height:1}
+  .favbtn.on{color:#f2a900}
+  .favbtn:hover{color:#f2a900;text-decoration:none}
+  #randbtn,#csvbtn,#biballbtn{font-size:13px;padding:8px 12px;border:1px solid #d6dced;border-radius:8px;background:#fff;color:#4a5878;cursor:pointer}
+  #randbtn:hover,#csvbtn:hover,#biballbtn:hover{border-color:#8fb0f5;color:#2f6fed}
   tr.hide{display:none}
   tr.prow{cursor:pointer}
   tr.prow .ttl::before{content:"▸";display:inline-block;width:14px;color:#a7b2cc;font-size:11px}
@@ -764,6 +932,8 @@ HTML = '''<!DOCTYPE html>
     </div>
   </div>
 
+  __PIPE__
+
   <div class="grid three">
     <div class="card"><h3>任务 × 年份</h3>__C_CY_TASK__</div>
     <div class="card"><h3>学术 / 工业 × 年份</h3>__C_CY_TYPE__</div>
@@ -776,6 +946,12 @@ HTML = '''<!DOCTYPE html>
     <div class="card"><h3>分类占比</h3>__C_DONUT__</div>
   </div>
 
+  <div class="card" style="margin-top:16px"><h3>月度趋势（按 arXiv 提交月，近 30 个月）</h3>__MONTHLY__</div>
+  <div class="grid">
+    <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
+    <div class="card"><h3>机构 × 分类</h3>__HEAT__</div>
+  </div>
+
   <div class="filters">
     <input id="q" placeholder="搜索标题 / 关键词 / 机构 / 分类 / 作者 …（按 / 聚焦）" autocomplete="off">
     <select id="f_task">__OPT_TASK__</select>
@@ -783,20 +959,26 @@ HTML = '''<!DOCTYPE html>
     <select id="f_cat">__OPT_CAT__</select>
     <select id="f_org">__OPT_ORG__</select>
     <select id="f_year">__OPT_YEAR__</select>
+    <select id="f_venue">__OPT_VENUE__</select>
     __NEWTOGGLE__
+    <label class="sw" title="只看已收藏"><input type="checkbox" id="ffav">只看收藏</label>
+    <button id="randbtn" type="button" title="随机看一篇">随机一篇</button>
+    <button id="csvbtn" type="button" title="导出当前筛选为 CSV">导出CSV</button>
+    <button id="biballbtn" type="button" title="导出当前筛选为 BibTeX">导出BibTeX</button>
     <button id="clr" type="button" title="清空全部筛选（Esc）">清空</button>
   </div>
   <div class="pcount" id="cnt">共 __NPAPERS__ 篇</div>
 
   <table class="maintbl">
     <colgroup>
-      <col style="width:25%"><col style="width:8%"><col style="width:5%"><col style="width:6%">
-      <col style="width:7%"><col style="width:15%"><col style="width:24%"><col style="width:10%">
+      <col style="width:22%"><col style="width:7%"><col style="width:5%"><col style="width:8%"><col style="width:5%">
+      <col style="width:6%"><col style="width:13%"><col style="width:24%"><col style="width:10%">
     </colgroup>
     <thead><tr>
       <th class="sortable" data-sort="title">标题 <span class="arw"></span></th>
       <th class="sortable" data-sort="org">机构 <span class="arw"></span></th>
       <th class="sortable" data-sort="year">年份 <span class="arw"></span></th>
+      <th class="sortable" data-sort="venue">会议 <span class="arw"></span></th>
       <th class="sortable" data-sort="task">任务 <span class="arw"></span></th>
       <th class="sortable" data-sort="type">学术/工业 <span class="arw"></span></th>
       <th class="sortable" data-sort="cat">分类 <span class="arw"></span></th>
@@ -805,6 +987,7 @@ HTML = '''<!DOCTYPE html>
   </table>
 
   __PATHS__
+  <div class="buildbar">__BUILD__</div>
 </div>
 <script>
 (function(){
@@ -887,10 +1070,12 @@ HTML = '''<!DOCTYPE html>
   var q = document.getElementById('q'), ftask = document.getElementById('f_task'),
       ftype = document.getElementById('f_type'), fc = document.getElementById('f_cat'),
       fo = document.getElementById('f_org'), fy = document.getElementById('f_year'),
+      fvenue = document.getElementById('f_venue'),
       fnew = document.getElementById('fnew'), clr = document.getElementById('clr'),
       tb = document.getElementById('tb'), cnt = document.getElementById('cnt');
   var LATEST = "__LATEST__";
-  var FCTL = {cat: fc, org: fo, year: fy, task: ftask, type: ftype};
+  var FAV = {}; try{ JSON.parse(localStorage.getItem("glp_fav")||"[]").forEach(function(f){FAV[f]=1;}); }catch(e){}
+  var FCTL = {cat: fc, org: fo, year: fy, task: ftask, type: ftype, venue: fvenue};
   var pairs = [], total = 0;
   (function(){
     var trs = tb.getElementsByTagName('tr');
@@ -907,7 +1092,7 @@ HTML = '''<!DOCTYPE html>
     try{
       var u = new URLSearchParams(location.search);
       if (u.get('q')) q.value = u.get('q');
-      ['task','type','cat','org','year'].forEach(function(k){ var v=u.get(k); if(v) FCTL[k].value=v; });
+      ['task','type','cat','org','year','venue'].forEach(function(k){ var v=u.get(k); if(v) FCTL[k].value=v; });
       if (u.get('new')==='1' && fnew) fnew.checked = true;
     }catch(e){}
   }
@@ -915,7 +1100,7 @@ HTML = '''<!DOCTYPE html>
     try{
       var u = new URLSearchParams();
       if (q.value.trim()) u.set('q', q.value.trim());
-      ['task','type','cat','org','year'].forEach(function(k){ if(FCTL[k].value) u.set(k, FCTL[k].value); });
+      ['task','type','cat','org','year','venue'].forEach(function(k){ if(FCTL[k].value) u.set(k, FCTL[k].value); });
       if (fnew && fnew.checked) u.set('new','1');
       var s = u.toString();
       history.replaceState(null, '', s ? ('?'+s) : location.pathname);
@@ -933,11 +1118,24 @@ HTML = '''<!DOCTYPE html>
     }
     return out;
   }
-  function mark(tr, s){
+  function hlTokens(text, toks){
+    if (!toks || !toks.length) return escHtml(text);
+    var low = text.toLowerCase(), marks = [];
+    toks.forEach(function(tk){ var i=0; while(tk){ var k=low.indexOf(tk,i); if(k<0)break; marks.push([k,k+tk.length]); i=k+tk.length; } });
+    if (!marks.length) return escHtml(text);
+    marks.sort(function(a,b){return a[0]-b[0];});
+    var mg=[]; marks.forEach(function(m){ if(mg.length && m[0]<=mg[mg.length-1][1]){ mg[mg.length-1][1]=Math.max(mg[mg.length-1][1],m[1]); } else mg.push([m[0],m[1]]); });
+    var out='', pos=0;
+    mg.forEach(function(m){ out += escHtml(text.slice(pos,m[0])) + '<mark>' + escHtml(text.slice(m[0],m[1])) + '</mark>'; pos=m[1]; });
+    out += escHtml(text.slice(pos));
+    return out;
+  }
+  function mark(tr, raw){
     var tw = tr.querySelector('.ttl'), aw = tr.querySelector('.au');
     var t1 = tr.getAttribute('data-title') || '', a1 = tr.getAttribute('data-authors') || '';
-    if (tw) tw.innerHTML = hlSpan(t1, s);
-    if (aw) aw.innerHTML = hlSpan(a1, s);
+    var toks = raw ? raw.split(/\s+/).filter(Boolean) : [];
+    if (tw) tw.innerHTML = hlTokens(t1, toks);
+    if (aw) aw.innerHTML = hlTokens(a1, toks);
   }
   var sortKey = null, sortDir = 1;
   function val(tr, k){
@@ -960,30 +1158,37 @@ HTML = '''<!DOCTYPE html>
     for (var i=0;i<vis.length;i++){ tb.appendChild(vis[i][0]); if (vis[i][1]) tb.appendChild(vis[i][1]); }
   }
   function apply(){
-    var s = (q.value || '').toLowerCase().trim(), n = 0, nw = fnew && fnew.checked;
+    var raw = (q.value || '').toLowerCase().trim();
+    var toks = raw ? raw.split(/\s+/).filter(Boolean) : [];
+    var n = 0, nw = fnew && fnew.checked;
     for (var i=0;i<pairs.length;i++){
       var tr=pairs[i][0], ab=pairs[i][1];
-      var ok = (!s || (tr.getAttribute('data-s')||'').indexOf(s) !== -1)
+      var ds = (tr.getAttribute('data-s')||'');
+      var fbf = tr.querySelector('.favbtn'); var fkey = fbf ? fbf.getAttribute('data-file') : '';
+      var favOn = (document.getElementById('ffav')||{}).checked;
+      var ok = (toks.length === 0 || toks.every(function(t){ return ds.indexOf(t) !== -1; }))
+            && (!favOn || FAV[fkey])
             && (!ftask.value || tr.getAttribute('data-task') === ftask.value)
             && (!ftype.value || tr.getAttribute('data-type') === ftype.value)
             && (!fc.value   || tr.getAttribute('data-cat')  === fc.value)
             && (!fo.value   || (tr.getAttribute('data-org')||'').indexOf('|'+fo.value+'|') !== -1)
+            && (!fvenue.value || tr.getAttribute('data-venue') === fvenue.value)
             && (!fy.value   || tr.getAttribute('data-year') === fy.value)
             && (!nw || tr.getAttribute('data-added') === LATEST);
       tr.classList.remove('open'); if (ab) ab.classList.remove('show');
       if (ok){ tr.classList.remove('hide'); tr.style.display=''; n++; }
       else { tr.classList.add('hide'); tr.style.display='none'; }
-      mark(tr, s);
+      mark(tr, raw);
     }
     order();
     writeURL();
     cnt.textContent = '共 ' + n + ' 篇' + (n === total ? '' : '（已筛选，共 ' + total + ' 篇）');
   }
 
-  [q,ftask,ftype,fc,fo,fy].forEach(function(el){ el.addEventListener('input',apply); el.addEventListener('change',apply); });
+  [q,ftask,ftype,fc,fo,fy,fvenue].forEach(function(el){ if(el){ el.addEventListener('input',apply); el.addEventListener('change',apply); } });
   if (fnew) fnew.addEventListener('change', apply);
   if (clr) clr.addEventListener('click', function(){
-    q.value=''; ftask.value=''; ftype.value=''; fc.value=''; fo.value=''; fy.value='';
+    q.value=''; ftask.value=''; ftype.value=''; fc.value=''; fo.value=''; fy.value=''; if(fvenue)fvenue.value='';
     if (fnew) fnew.checked=false; apply(); q.focus();
   });
   document.addEventListener('keydown', function(e){
@@ -991,6 +1196,12 @@ HTML = '''<!DOCTYPE html>
     else if (e.key === 'Escape' && q.value){ q.value=''; apply(); }
   });
   document.addEventListener('click', function(e){
+    var fb = e.target.closest('.favbtn');
+    if (fb){ e.preventDefault(); e.stopPropagation(); toggleFav(fb); return; }
+    var hc = e.target.closest('.heatcell');
+    if (hc){ if(fo)fo.value=hc.getAttribute('data-org')||''; if(fc)fc.value=hc.getAttribute('data-cat')||''; apply(); return; }
+    var chip = e.target.closest('[data-q]');
+    if (chip){ e.preventDefault(); e.stopPropagation(); q.value = chip.getAttribute('data-q'); apply(); q.focus(); return; }
     var seg = e.target.closest('[data-facet]');
     if (seg){
       var f = seg.getAttribute('data-facet'), v = seg.getAttribute('data-val'), yr = seg.getAttribute('data-year');
@@ -1054,12 +1265,59 @@ HTML = '''<!DOCTYPE html>
     } else { window.prompt('复制 BibTeX:', s); }
   }
 
+  function toggleFav(fb){
+    var f = fb.getAttribute('data-file'); if (!f) return;
+    if (FAV[f]){ delete FAV[f]; fb.innerHTML = '&#9734;'; fb.classList.remove('on'); }
+    else { FAV[f] = 1; fb.innerHTML = '&#9733;'; fb.classList.add('on'); }
+    try{ localStorage.setItem('glp_fav', JSON.stringify(Object.keys(FAV))); }catch(e){}
+    apply();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(fb){
+    if (FAV[fb.getAttribute('data-file')]){ fb.innerHTML='&#9733;'; fb.classList.add('on'); }
+  });
+  function visRows(){ return pairs.filter(function(p){ return !p[0].classList.contains('hide'); }).map(function(p){ return p[0]; }); }
+  var rb = document.getElementById('randbtn');
+  if (rb) rb.addEventListener('click', function(){
+    var v = visRows(); if (!v.length) return;
+    var tr = v[Math.floor(Math.random()*v.length)];
+    tr.scrollIntoView({behavior:'smooth', block:'center'}); tr.classList.add('flash'); setTimeout(function(){ tr.classList.remove('flash'); },1500);
+  });
+  function dl(name, text, mime){
+    var b = new Blob([text], {type: mime||'text/plain;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); try{URL.revokeObjectURL(a.href);}catch(e){} }, 120);
+  }
+  function csvCell(x){ x = (x==null?'':''+x); return '"' + x.replace(/"/g,'""') + '"'; }
+  var cb = document.getElementById('csvbtn');
+  if (cb) cb.addEventListener('click', function(){
+    var rows = [['标题','机构','年份','会议','任务','类型','分类','作者','arXiv','PDF']];
+    visRows().forEach(function(tr){
+      var link = tr.querySelector('td.links a'); var pdf = link ? link.getAttribute('href') : '';
+      var org = ((tr.querySelector('[data-l="机构"]')||{}).textContent||'').trim();
+      rows.push([tr.getAttribute('data-title'), org, tr.getAttribute('data-year'), tr.getAttribute('data-venue'),
+                 tr.getAttribute('data-task'), tr.getAttribute('data-type'), tr.getAttribute('data-cat'),
+                 tr.getAttribute('data-authors'), tr.getAttribute('data-arxiv'), pdf]);
+    });
+    dl('gr-paper-lib.csv', rows.map(function(r){ return r.map(csvCell).join(','); }).join(String.fromCharCode(13,10)), 'text/csv;charset=utf-8');
+  });
+  var bb = document.getElementById('biballbtn');
+  if (bb) bb.addEventListener('click', function(){
+    dl('gr-paper-lib.bib', visRows().map(function(tr){ return bibtex(tr); }).join(String.fromCharCode(10,10)) + String.fromCharCode(10), 'text/plain;charset=utf-8');
+  });
+
   readURL();
   apply();
 })();
 </script>
 </body>
 </html>'''
+
+_BUILDT = _dt.datetime.now().strftime('%Y-%m-%d %H:%M')
+try:
+    _COMMIT = _sp.run(['git','-C',HERE,'rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()
+except Exception:
+    _COMMIT = ''
+BUILD_TXT = '构建于 %s%s · 共 %d 篇 · 数据源 index.md' % (_BUILDT, (' · '+_COMMIT) if _COMMIT else '', len(papers))
 
 HTML = (HTML
         .replace('__STAT__', stat_html)
@@ -1072,11 +1330,16 @@ HTML = (HTML
         .replace('__C_CY_TYPE__', stacked_svg('type', ['工业', '学术', '—'], TYPE_COLOR, type_count))
         .replace('__C_TT__', charts['tt'])
         .replace('__C_DONUT__', donut_svg())
+        .replace('__PIPE__', pipe_html())
+        .replace('__MONTHLY__', monthly_svg())
+        .replace('__KWC__', kw_cloud())
+        .replace('__HEAT__', heat_html())
         .replace('__OPT_TASK__', opt_task)
         .replace('__OPT_TYPE__', opt_type)
         .replace('__OPT_CAT__', opt_cat)
         .replace('__OPT_ORG__', opt_org)
         .replace('__OPT_YEAR__', opt_year)
+        .replace('__OPT_VENUE__', opt_venue)
         .replace('__NEWTOGGLE__', newtoggle)
         .replace('__LATEST__', LATEST_ADD)
         .replace('__ROWS__', rows)
@@ -1084,7 +1347,8 @@ HTML = (HTML
         .replace('__NPAPERS__', str(len(papers)))
         .replace('__YEARSPAN__', year_span_txt)
         .replace('__DATA__', data)
-        .replace('__HERODATA__', json.dumps(HERO, ensure_ascii=False)))
+        .replace('__HERODATA__', json.dumps(HERO, ensure_ascii=False))
+        .replace('__BUILD__', esc(BUILD_TXT)))
 
 # 预览裁剪（仅自查用，不影响默认 full 输出）
 if MODE == 'sheets':
@@ -1119,4 +1383,9 @@ print('papers:', len(papers), '| cats:', len(cats_present), '| years:',
 print('arxiv mapped:', sum(1 for p in papers if p['arxiv']))
 print('paths:', len(path_blocks), 'blocks |',
       [len(b['items']) or len(b['rows']) - 1 for b in path_blocks])
+_miss_zh = sum(1 for p in papers if not (ABS_ZH.get(p['file']) or '').strip())
+_miss_ven = sum(1 for p in papers if not p.get('venue'))
+_miss_org = sum(1 for p in papers if p['org'] == '未标注')
+_miss_au = sum(1 for p in papers if not AUTHORS.get(p['file']))
+print('[selfcheck] 缺中文摘要:%d | 无会议:%d | 机构未标注:%d | 无作者:%d' % (_miss_zh, _miss_ven, _miss_org, _miss_au))
 print('out:', OUT, os.path.getsize(OUT), 'bytes')
