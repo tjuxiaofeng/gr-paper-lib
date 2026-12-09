@@ -569,7 +569,7 @@ def row_html(p):
             '<td data-l="标题"><div class="ttl">%s%s</div></td>'
             '<td data-l="机构" class="ctr"><span class="orgclick" data-q="%s">%s</span></td>'
             '<td data-l="年份" class="yr ctr">%s</td>'
-            '<td data-l="会议" class="ctr venue">%s</td>'
+            '<td data-l="会议" class="ctr venue" title="%s"><span class="vtx">%s</span></td>'
             '<td data-l="任务" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="学术/工业" class="ctr"><span class="tag" style="color:%s;background:%s22">%s</span></td>'
             '<td data-l="分类" class="ctr"><span class="tag tagc" style="color:%s;background:%s22">%s</span></td>'
@@ -580,7 +580,7 @@ def row_html(p):
                esc(p['type']), esc(blob), esc(p['title']), esc(p['note']), esc(au),
                esc(p['arxiv'] or ''), esc(p['added']), esc(p['venue'] or ''),
                newb, esc(p['title']),
-               esc(org1), esc(p['org']), esc(p['year']), esc(p['venue'] or '—'),
+               esc(org1), esc(p['org']), esc(p['year']), esc(p['venue'] or ''), esc(p['venue'] or '—'),
                tc, tc, esc(p['task']),
                yc, yc, esc(p['type']),
                cc, cc, esc(p['cat']),
@@ -820,7 +820,8 @@ HTML = '''<!DOCTYPE html>
   .yr{color:#7a869f;white-space:nowrap}
   .note{color:#43506b;font-size:12.5px;line-height:1.55}
   .au{color:#43506b;font-size:12.5px;line-height:1.5}
-  .venue{font-size:11.5px;color:#6b7794;white-space:nowrap}
+  .venue{font-size:11.5px;color:#6b7794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vtx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
   .orgclick{cursor:pointer;border-bottom:1px dashed #b9c4dc}
   .orgclick:hover{color:#2f6fed}
   .chipwrap{display:inline-flex;flex-wrap:wrap;gap:5px}
@@ -966,8 +967,8 @@ HTML = '''<!DOCTYPE html>
 
   <table class="maintbl">
     <colgroup>
-      <col style="width:22%"><col style="width:7%"><col style="width:5%"><col style="width:8%"><col style="width:5%">
-      <col style="width:6%"><col style="width:13%"><col style="width:24%"><col style="width:10%">
+      <col style="width:22%"><col style="width:7%"><col style="width:5%"><col style="width:10%"><col style="width:5%">
+      <col style="width:6%"><col style="width:13%"><col style="width:22%"><col style="width:10%">
     </colgroup>
     <thead><tr>
       <th class="sortable" data-sort="title">标题 <span class="arw"></span></th>
