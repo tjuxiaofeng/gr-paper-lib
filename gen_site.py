@@ -43,6 +43,8 @@ OUT = os.path.join(HERE, 'index.html')
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'full'
 
 esc = lambda s: html.escape(str(s if s is not None else ''), quote=True)
+def venue_disp(v):
+    return esc(v).replace(' (', '<br>(')
 
 lines = open(SRC, encoding='utf-8').read().split(chr(10))
 
@@ -288,7 +290,7 @@ def abs_block(p):
                          % (esc(k), esc(k)) for k in kws)
         body += '<div class="absline"><span class="abslbl">关键词</span><span class="chipwrap">%s</span></div>' % kchips
     if p.get('venue'):
-        body += '<div class="absline"><span class="abslbl">会议</span>%s</div>' % esc(p['venue'])
+        body += '<div class="absline"><span class="abslbl">会议</span>%s</div>' % venue_disp(p['venue'])
     if en:
         body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
@@ -580,7 +582,7 @@ def row_html(p):
                esc(p['type']), esc(blob), esc(p['title']), esc(p['note']), esc(au),
                esc(p['arxiv'] or ''), esc(p['added']), esc(p['venue'] or ''),
                newb, esc(p['title']),
-               esc(org1), esc(p['org']), esc(p['year']), esc(p['venue'] or ''), esc(p['venue'] or '—'),
+               esc(org1), esc(p['org']), esc(p['year']), esc(p['venue'] or ''), venue_disp(p['venue'] or '—'),
                tc, tc, esc(p['task']),
                yc, yc, esc(p['type']),
                cc, cc, esc(p['cat']),
@@ -842,7 +844,7 @@ HTML = '''<!DOCTYPE html>
   tr.absrow td{background:#f7faff;padding:0;border-bottom:1px solid #eef1f7}
   .absbox{padding:12px 16px 14px;border-left:3px solid #cddcfb;overflow-wrap:anywhere}
   .abslbl{font-size:10.5px;letter-spacing:.5px;color:#8894ae;font-weight:600;margin:2px 0 5px}
-  .absen{font-size:12.5px;line-height:1.72;color:#5c6885;font-family:Georgia,"Times New Roman",serif;margin:0 0 12px}
+  .absen{font-size:12.5px;line-height:1.72;color:#5c6885;margin:0 0 12px}
   .abszh{font-size:12.5px;line-height:1.85;color:#2b3550;margin:0}
   .absau{font-size:12.5px;line-height:1.65;color:#33415c;margin:0 0 12px}
   .absau .abslbl{display:inline-block;margin:0 8px 0 0;vertical-align:1.5px}
