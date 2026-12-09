@@ -849,8 +849,8 @@ HTML = '''<!DOCTYPE html>
   .favbtn{color:#c2c9d6;font-size:15px;text-decoration:none;line-height:1}
   .favbtn.on{color:#f2a900}
   .favbtn:hover{color:#f2a900;text-decoration:none}
-  #randbtn,#csvbtn,#biballbtn{font-size:13px;padding:8px 12px;border:1px solid #d6dced;border-radius:8px;background:#fff;color:#4a5878;cursor:pointer}
-  #randbtn:hover,#csvbtn:hover,#biballbtn:hover{border-color:#8fb0f5;color:#2f6fed}
+  #randbtn,#csvbtn,#biballbtn,#favexport,#favimport{font-size:13px;padding:8px 12px;border:1px solid #d6dced;border-radius:8px;background:#fff;color:#4a5878;cursor:pointer}
+  #randbtn:hover,#csvbtn:hover,#biballbtn:hover,#favexport:hover,#favimport:hover{border-color:#8fb0f5;color:#2f6fed}
   tr.hide{display:none}
   tr.prow{cursor:pointer}
   tr.prow .ttl::before{content:"▸";display:inline-block;width:14px;color:#a7b2cc;font-size:11px}
@@ -965,6 +965,9 @@ HTML = '''<!DOCTYPE html>
     <button id="randbtn" type="button" title="随机看一篇">随机一篇</button>
     <button id="csvbtn" type="button" title="导出当前筛选为 CSV">导出CSV</button>
     <button id="biballbtn" type="button" title="导出当前筛选为 BibTeX">导出BibTeX</button>
+    <button id="favexport" type="button" title="导出收藏清单为 JSON（可换设备导入）">导出收藏</button>
+    <button id="favimport" type="button" title="从 JSON 导入收藏">导入收藏</button>
+    <input type="file" id="favfile" accept="application/json,.json" style="display:none">
     <button id="clr" type="button" title="清空全部筛选（Esc）">清空</button>
   </div>
   <div class="pcount" id="cnt">共 __NPAPERS__ 篇</div>
@@ -1304,6 +1307,40 @@ HTML = '''<!DOCTYPE html>
   if (bb) bb.addEventListener('click', function(){
     dl('gr-paper-lib.bib', visRows().map(function(tr){ return bibtex(tr); }).join(String.fromCharCode(10,10)) + String.fromCharCode(10), 'text/plain;charset=utf-8');
   });
+
+  function refreshStars(){
+    Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(fb){
+      var f = fb.getAttribute('data-file');
+      if (FAV[f]){ fb.innerHTML = '&#9733;'; fb.classList.add('on'); }
+      else { fb.innerHTML = '&#9734;'; fb.classList.remove('on'); }
+    });
+  }
+  var fexp = document.getElementById('favexport');
+  if (fexp) fexp.addEventListener('click', function(){
+    var obj = {lib:'gr-paper-lib', exported:(new Date()).toISOString().slice(0,10),
+               count:Object.keys(FAV).length, favorites:Object.keys(FAV)};
+    dl('gr-paper-favorites.json', JSON.stringify(obj, null, 2), 'application/json;charset=utf-8');
+  });
+  var fimp = document.getElementById('favimport'), ffile = document.getElementById('favfile');
+  if (fimp && ffile){
+    fimp.addEventListener('click', function(){ ffile.click(); });
+    ffile.addEventListener('change', function(){
+      var f = ffile.files && ffile.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){
+        try{
+          var j = JSON.parse(rd.result);
+          var arr = Array.isArray(j) ? j : (j.favorites || []);
+          var c = 0; arr.forEach(function(x){ if (x){ FAV[x] = 1; c++; } });
+          try{ localStorage.setItem('glp_fav', JSON.stringify(Object.keys(FAV))); }catch(e){}
+          refreshStars(); apply();
+          alert('已导入收藏 ' + c + ' 条（当前合计 ' + Object.keys(FAV).length + ' 条）');
+        }catch(e){ alert('导入失败：不是合法的收藏 JSON'); }
+        ffile.value = '';
+      };
+      rd.readAsText(f);
+    });
+  }
 
   readURL();
   apply();
