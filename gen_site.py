@@ -12,6 +12,21 @@ import sys
 import html
 from urllib.parse import quote
 
+_SUP = {'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','+':'\u207a','-':'\u207b','n':'\u207f','k':'\u1d4f'}
+_GREEK = {'alpha':'\u03b1','beta':'\u03b2','gamma':'\u03b3','delta':'\u03b4','theta':'\u03b8','lambda':'\u03bb','mu':'\u03bc','nu':'\u03bd','pi':'\u03c0','sigma':'\u03c3','omega':'\u03c9'}
+def tex2uni(s):
+    """把标题里的 LaTeX（$^2$ / $\gamma$ 等）转成 Unicode，仅用于显示，不改文件名。"""
+    if not s or '$' not in s:
+        return s
+    s = re.sub(r'\$\\(alpha|beta|gamma|delta|theta|lambda|mu|nu|pi|sigma|omega)\b\$',
+               lambda m: _GREEK.get(m.group(1), m.group(1)), s)
+    def _sup(m):
+        return ''.join(_SUP.get(c, c) for c in m.group(1))
+    s = re.sub(r'\$\^\{([^}]*)\}\$', _sup, s)
+    s = re.sub(r'\$\^(\w)\$', _sup, s)
+    s = re.sub(r'\$([^$]+)\$', r'\1', s)
+    return s
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data') if os.path.isdir(os.path.join(HERE, 'data')) else '/tmp'
 SRC = os.path.join(HERE, 'index.md')
@@ -88,7 +103,7 @@ for ln in lines:
         y = re.search(r'\d{4}', year)
         papers.append({
             'file': fname,
-            'title': re.sub(r'\.pdf$', '', fname),
+            'title': tex2uni(re.sub(r'\.pdf$', '', fname)),
             'org': org if org and org != '-' else '未标注',
             'year': y.group(0) if y else '未知',
             'task': task if task and task != '-' else '—',
@@ -240,9 +255,9 @@ def abs_block(p):
     if au:
         body += '<div class="absau"><span class="abslbl">Authors</span>%s</div>' % esc(au)
     if en:
-        body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(en)
+        body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
-        body += '<div class="abslbl">摘要 (中文)</div><div class="abszh">%s</div>' % esc(zh)
+        body += '<div class="abslbl">摘要 (中文)</div><div class="abszh">%s</div>' % esc(tex2uni(zh))
     return ('<tr class="absrow"><td colspan="8"><div class="absbox">%s</div></td></tr>' % body)
 
 # ---------------------------------------------------------------- 统计
