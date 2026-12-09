@@ -290,7 +290,7 @@ def abs_block(p):
                          % (esc(k), esc(k)) for k in kws)
         body += '<div class="absline"><span class="abslbl">关键词</span><span class="chipwrap">%s</span></div>' % kchips
     if p.get('venue'):
-        body += '<div class="absline"><span class="abslbl">会议</span>%s</div>' % venue_disp(p['venue'])
+        body += '<div class="absline"><span class="abslbl">会议</span><span class="vsr">%s</span></div>' % venue_disp(p['venue'])
     if en:
         body += '<div class="abslbl">Abstract (EN)</div><div class="absen">%s</div>' % esc(tex2uni(en))
     if zh:
@@ -811,7 +811,8 @@ HTML = '''<!DOCTYPE html>
   .note{color:#43506b;font-size:12.5px;line-height:1.55}
   .au{color:#43506b;font-size:12.5px;line-height:1.5}
   .venue{font-size:11.5px;color:#6b7794}
-  .vtx{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .vtx{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-family:Georgia,"Times New Roman",serif}
+  .vsr{font-family:Georgia,"Times New Roman",serif}
   .orgclick{cursor:pointer;border-bottom:1px dashed #b9c4dc}
   .orgclick:hover{color:#2f6fed}
   .chipwrap{display:inline-flex;flex-wrap:wrap;gap:5px}
