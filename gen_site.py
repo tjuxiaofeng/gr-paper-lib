@@ -934,17 +934,14 @@ HTML = '''<!DOCTYPE html>
 
   __PIPE__
 
-  <div class="grid">
+  <div class="grid three">
     <div class="card"><h3>学术 / 工业 × 年份</h3>__C_CY_TYPE__</div>
     <div class="card"><h3>分类 × 年份</h3>__C_CY__</div>
-  </div>
-
-  <div class="grid">
-    <div class="card"><h3>机构 Top 12</h3>__C_ORG__</div>
     <div class="card"><h3>分类占比</h3>__C_DONUT__</div>
   </div>
 
-  <div class="grid">
+  <div class="grid three">
+    <div class="card"><h3>机构 Top 12</h3>__C_ORG__</div>
     <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
     <div class="card"><h3>机构 × 分类</h3>__HEAT__</div>
   </div>
