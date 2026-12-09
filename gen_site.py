@@ -501,7 +501,7 @@ def row_html(p):
         links.append('<span class="nolink" title="未登记在线链接">无链接</span>')
     links.append('<a href="#" class="bibbtn" title="复制 BibTeX">BibTeX</a>')
     blob = (p['title'] + ' ' + p['note'] + ' ' + p['org'] + ' ' + p['cat'] + ' '
-            + p['task'] + ' ' + p['type']).lower()
+            + p['task'] + ' ' + p['type'] + ' ' + AUTHORS.get(p['file'], '')).lower()
     orgkey = '|' + '|'.join(p['orgUnits']) + '|'
     au = AUTHORS.get(p['file'], '')
     tc = TASK_COLOR.get(p['task'], '#8a8f9e')
