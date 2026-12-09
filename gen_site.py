@@ -647,19 +647,6 @@ data = json.dumps([{'title': p['title'], 'org': p['org'], 'year': p['year'],
                     'arxiv': p['arxiv']} for p in papers], ensure_ascii=False)
 
 # ---------------------------------------------------------------- 批次B 可视化
-def pipe_html():
-    stages = cats_present
-    if not stages:
-        return ''
-    abbr = ['SID','骨干','检索','LLM','长序','工业','多模','基建','CTR']
-    boxes = []
-    for i, c in enumerate(stages):
-        lab = abbr[i] if i < len(abbr) else re.sub(r'[（(].*', '', c)
-        boxes.append('<a class="pipestage" data-facet="cat" data-val="%s" title="%s">%s</a>'
-                     % (esc(c), esc(c), esc(lab)))
-    return '<div class="pipe"><span class="pipetip">pipeline</span>' + \
-           '<span class="parrow">→</span>'.join(boxes) + '</div>'
-
 def monthly_svg():
     ymc = {}
     for p in papers:
@@ -831,13 +818,6 @@ HTML = '''<!DOCTYPE html>
   .kchip{background:#f5f2ff;border-color:#e0d6f5;color:#5a4a8a}
   .absline{font-size:12.5px;color:#33415c;margin:0 0 10px;line-height:1.9}
   .buildbar{margin-top:26px;text-align:center;color:#95a0b8;font-size:11.5px}
-  .pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:16px;
-        background:#fff;border:1px solid #eaeef7;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,40,90,.06)}
-  .pipe .pipetip{font-size:11px;color:#95a0b8;margin-right:6px;letter-spacing:1px}
-  .pipe .parrow{color:#c2c9d6;font-size:12px;margin:0 2px}
-  .pipestage{font-size:12px;padding:4px 11px;border-radius:20px;background:#eef3ff;color:#2f5fd0;
-             border:1px solid #d7e2fb;white-space:nowrap;transition:background .15s}
-  .pipestage:hover{background:#dbe6ff;text-decoration:none}
   .kwcloud-wrap{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:baseline;line-height:1.5}
   .kwcloud{text-decoration:none;cursor:pointer;font-weight:600}
   .kwcloud:hover{text-decoration:underline}
@@ -933,8 +913,6 @@ HTML = '''<!DOCTYPE html>
       <div class="sig"><span class="sig-txt">吃饭是一种享受</span></div>
     </div>
   </div>
-
-  __PIPE__
 
   <div class="grid">
     <div class="card"><h3>学术 / 工业 × 年份</h3>__C_CY_TYPE__</div>
@@ -1347,7 +1325,6 @@ HTML = (HTML
         .replace('__C_CY__', stacked_svg())
         .replace('__C_CY_TYPE__', stacked_svg('type', ['工业', '学术', '—'], TYPE_COLOR, type_count))
         .replace('__C_DONUT__', donut_svg())
-        .replace('__PIPE__', pipe_html())
         .replace('__KWC__', kw_cloud())
         .replace('__HEAT__', heat_html())
         .replace('__OPT_TASK__', opt_task)
