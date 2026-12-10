@@ -1,0 +1,25 @@
+data/abs_zh_fix.json
+  s_7c35caa207ae8f::t_cac19f9219517f 245-307
+data/abstracts_en.json
+  s_7c35caa207ae8f::t_a1e6de95c7befa 305-367
+data/authors_B.json
+  s_7c35caa207ae8f::t_b7d5cfecb709e5 273-335
+index.md
+  s_7c35caa207ae8f::t_c040122b647e15 446-455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d44369c3ff0e74a6bc52b8711cd4d758e6a70e91",
+  "prompts": {},
+  "sessions": {
+    "s_7c35caa207ae8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1810e30b80eea63c",
+        "model": "unknown"
+      },
+      "human_author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
