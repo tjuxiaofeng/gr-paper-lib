@@ -1,0 +1,16 @@
+gen_site.py
+  h_062f38d508a57d 931
+index.html
+  h_062f38d508a57d 199,207,240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ad3a23482eea783a65bb59bb200d81b7ff4f73f",
+  "prompts": {},
+  "humans": {
+    "h_062f38d508a57d": {
+      "author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
