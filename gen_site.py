@@ -928,7 +928,7 @@ HTML = '''<!DOCTYPE html>
   </div>
 
   <div class="grid">
-    <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
+    <div class="card" style="grid-column:1 / -1"><h3>关键词云（点击筛选）</h3>__KWC__</div>
   </div>
 
   <div class="filters">
