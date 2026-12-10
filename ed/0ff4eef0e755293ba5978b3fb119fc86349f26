@@ -1,0 +1,18 @@
+data/new_arxiv.json
+  h_062f38d508a57d 268-330
+data/new_arxiv.json.bak_loop
+  h_062f38d508a57d 1-269
+index.html
+  h_062f38d508a57d 208,237,241,320
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed0ff4eef0e755293ba5978b3fb119fc86349f26",
+  "prompts": {},
+  "humans": {
+    "h_062f38d508a57d": {
+      "author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
