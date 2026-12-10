@@ -1,0 +1,14 @@
+index.html
+  h_062f38d508a57d 207,240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56c01e75b5cd50e198cd4b3cf721629cb83383c6",
+  "prompts": {},
+  "humans": {
+    "h_062f38d508a57d": {
+      "author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
