@@ -443,6 +443,16 @@
 
 ## 11. 阅读路径建议
 
+### 🔁 Loop / 循环深度 专题路径
+1. `Looped Transformers... survey` —— 先读综述，建立架构 / 训练 / 推理三轴的统一框架
+2. `Ouro Scaling Latent Reasoning...` —— 范式奠基之作，也是首个大规模开源的 looped LM
+3. `Scaling Looped Language Models Regularization...` —— 当前最大规模（700B MoE / MiMiMo），给出最实用的深度正则与效率结论
+4. `Closing the Loop...` → `Towards Looped Models Done Right Part I` → `Scaling Looped MoE Language Models...` —— 训练配方与预算约束下的配置经验
+5. `LoopRPT...` → `Recurrent Self-Improvement...` → `LoopDistill...` —— RL 与跨 loop 蒸馏的后训练路线
+6. `MixLoop...` → `Late Entry in Looped Language Models` → `CopyLoop...` —— 推理与服务加速
+7. `LoopKV...` → `LoopVQ...` → `LoopQuant...` —— KV cache / 量化 / 显存优化
+8. `Running Fewer Loops Removes Refusal Behaviour` → `Depth as a Unified Knob...` —— 安全与机制分析
+
 ### 🚀 想入门 GR 主线（2 小时）
 1. `Actions Speak Louder...` (HSTU)：先建立"把推荐当序列生成"的心智模型
 2. `Recommender Systems with Generative Retrieval.pdf`：理解 Semantic ID 与 autoregressive 检索
