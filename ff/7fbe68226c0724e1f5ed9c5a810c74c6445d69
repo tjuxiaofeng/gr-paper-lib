@@ -1,0 +1,18 @@
+data/cand_final.json
+  h_062f38d508a57d 1294-1301
+data/cand_final.json.bak_loop
+  h_062f38d508a57d 1-1295
+index.html
+  h_062f38d508a57d 208,210,237,241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff7fbe68226c0724e1f5ed9c5a810c74c6445d69",
+  "prompts": {},
+  "humans": {
+    "h_062f38d508a57d": {
+      "author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
