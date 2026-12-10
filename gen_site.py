@@ -929,7 +929,6 @@ HTML = '''<!DOCTYPE html>
 
   <div class="grid">
     <div class="card"><h3>关键词云（点击筛选）</h3>__KWC__</div>
-    <div class="card"><h3>机构 × 分类</h3>__HEAT__</div>
   </div>
 
   <div class="filters">
