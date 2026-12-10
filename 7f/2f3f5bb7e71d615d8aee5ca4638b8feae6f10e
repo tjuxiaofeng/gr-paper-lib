@@ -1,0 +1,22 @@
+index.md
+  s_de49f2e036a26f::t_fade61a0091984 22-23
+  s_de49f2e036a26f::t_1f1814adf67591 375-444
+index.md.bak_looped
+  s_de49f2e036a26f::t_439fd025ad4101 1-414
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7f2f3f5bb7e71d615d8aee5ca4638b8feae6f10e",
+  "prompts": {},
+  "sessions": {
+    "s_de49f2e036a26f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8e8fab42-e711-4e91-86d0-a77e9c86701a",
+        "model": "deepseek-v4-1-flash-261017"
+      },
+      "human_author": "liuxiaofeng112 <liuxiaofeng112@jd.com>"
+    }
+  }
+}
