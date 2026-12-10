@@ -1291,5 +1291,13 @@
   "year": "2023",
   "why": "LLM；sequential recommendation",
   "org": ""
+ },
+ {
+  "title": "Prioritize the Process Rewarding Latent Thought Trajectories",
+  "venue": "ICML 2026"
+ },
+ {
+  "title": "Architectures and KV Replay for Depth-Recurrent LMs",
+  "venue": "NeurIPS 2026 LIGHT Workshop"
  }
 ]
