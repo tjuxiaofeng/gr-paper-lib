@@ -19,7 +19,8 @@
 - [7. 多模态推荐](#7-多模态推荐)
 - [8. 基础设施 / 基础模型](#8-基础设施-基础模型)
 - [9. CTR 训练 / 工程](#9-ctr-训练-工程)
-- [10. 阅读路径建议](#10-阅读路径建议)
+- [10. 通用 LLM 架构 · Loop / 循环深度](#10-通用-llm-架构--loop--循环深度)
+- [11. 阅读路径建议](#11-阅读路径建议)
 
 ---
 
@@ -371,7 +372,76 @@
 
 ---
 
-## 10. 阅读路径建议
+## 10. 通用 LLM 架构 · Loop / 循环深度
+
+| 文件 | 机构 | 年份 | 一句话价值 |
+|---|---|---|---|
+| `Ouro Scaling Latent Reasoning via Looped Language Models.pdf` | 字节 Seed / UCSC / Princeton | 2025 | 通用 | 工业 | looped language model, latent reasoning, recurrent depth, scaling, entropy regularization |
+| `Scaling Looped Language Models Regularization Efficiency in Depth.pdf` | 小米 LLM-Core / 上交 LUMIA Lab | 2026 | 通用 | 工业 | looped MoE, 700B scale, depth regularization, HySparse, efficiency |
+| `ARLoop Open Looped Transformers with Attention Residuals.pdf` | Ohio State / Saarland | 2026 | 通用 | 学术 | looped transformer, attention residuals, open model, recurrent depth, language modeling |
+| `Dory1.0-4B A Looped Normalized-GPT.pdf` | NVIDIA | 2026 | 通用 | 工业 | looped transformer, normalized GPT, 4B model, recurrent depth, pretraining |
+| `Mimir Sub-2B Hierarchical Reasoning Model.pdf` | 南丹麦大学 / Ordbogen / Aarhus | 2026 | 通用 | 工业 | hierarchical reasoning, sub-2B model, looped depth, efficient reasoning, small language model |
+| `Closing the Loop Practical Training Recipes for Looped LMs.pdf` | RND NLP / DAIMLD | 2026 | 通用 | 学术 | looped LM, training recipe, exit gate, dense-to-looped conversion, self-speculative decoding |
+| `Scaling Looped MoE Language Models under Matched Budgets.pdf` | 美团 | 2026 | 通用 | 工业 | looped MoE, matched compute budget, scaling, information flow, budget allocation |
+| `Towards Looped Models Done Right Part I.pdf` | USC / CMU / Institute of Foundation Models | 2026 | 通用 | 学术 | looped models, topology, input injection, recurrent state, design study |
+| `Agreement rather than normalisation keeps depth reusable.pdf` | 俄罗斯科学院 | 2026 | 通用 | 学术 | depth reusability, normalization, agreement, looped transformer, representation |
+| `How Much Gradient Does Truncated Backprop Lose.pdf` | 独立研究者 | 2026 | 通用 | 学术 | truncated backpropagation, gradient, recurrent depth, looped training, credit assignment |
+| `LoopRPT Reinforcement Pre-Training for Looped LMs.pdf` | 哈工大 / 鹏城实验室 / 清华 / 腾讯 | 2026 | 通用 | 工业 | reinforcement pre-training, looped LM, next-token prediction, RLVR, credit assignment |
+| `Prioritize the Process Rewarding Latent Thought Trajectories.pdf` | Princeton | 2026 | 通用 | 学术 | process reward, latent thought, looped LM, reasoning trajectories, reinforcement learning |
+| `Recurrent Self-Improvement Cross-Loop On-Policy Distillation.pdf` | 上交 / 复旦 / 东南 / 北大 | 2026 | 通用 | 学术 | on-policy distillation, cross-loop, self-improvement, looped LM, recurrent |
+| `LoopDistill Student-Aware Knowledge Distillation.pdf` | Purdue / Meta AI | 2026 | 通用 | 工业 | knowledge distillation, looped LM, student-aware, depth, post-training |
+| `The Teacher Is Already Inside Self-Distilling Looped LMs.pdf` | 独立研究者 | 2026 | 通用 | 学术 | self-distillation, looped LM, extrapolated loop, reverse KL, post-training |
+| `Beyond the Last Loop RL with Extrapolated Teacher.pdf` | 独立研究者 | 2026 | 通用 | 学术 | reinforcement learning, looped LM, extrapolated teacher, GRPO, KL regularization |
+| `ScaleRLT Exact Log-Probabilities Fast Deferred Rollouts.pdf` | Tübingen / XJTU / UIUC | 2026 | 通用 | 学术 | RL fine-tuning, exact log-probabilities, deferred rollouts, looped LM, efficiency |
+| `Shallow Training Deep Gains Reward Fine-Tuning Across Depths.pdf` | 清华 / 港科大 / 浙大 / USC | 2026 | 通用 | 学术 | reward fine-tuning, depth, shallow training, looped LM, generalization |
+| `Learning from Recurrence Internalizing Depth-Induced Preferences.pdf` | Wisconsin / Microsoft | 2026 | 通用 | 工业 | recurrence, depth-induced preferences, preference learning, looped LM, internalization |
+| `MixLoop Mixed-Depth Serving of Looped LMs.pdf` | ETH / Amazon AGI | 2026 | 通用 | 工业 | serving, mixed-depth, looped LM, inference scheduling, throughput |
+| `LoopDAS Delta-Guided Activation Sparsity.pdf` | 清华 / 鹏城实验室 | 2026 | 通用 | 学术 | activation sparsity, delta-guided, looped LM, efficient inference, sparsity |
+| `Direct Mixture Optimization Looped LM Secretly Finite Mixture.pdf` | 中科大 / NUS | 2026 | 通用 | 学术 | mixture optimization, looped LM, finite mixture, depth, theoretical analysis |
+| `Depth as a Unified Knob Hidden-State Rotation Reasoning Safety.pdf` | 清华化工系 | 2026 | 通用 | 学术 | depth control, hidden-state rotation, reasoning, safety, looped LM |
+| `LoopD Diffusion Drafting for Looped LMs.pdf` | MPI-IS / ELLIS Tübingen | 2026 | 通用 | 学术 | diffusion drafting, speculative decoding, looped LM, inference acceleration, diffusion |
+| `Rectifying Latent Dynamics inside Looped Transformers.pdf` | 鹏城实验室 / 哈工大深圳 / 国科大 | 2026 | 通用 | 学术 | latent dynamics, rectification, looped transformer, representation, recurrence |
+| `Loo-P beyond Language Scaling Looped Transformers Structured Residuals.pdf` | Adobe Research / 港中文 / Wisconsin | 2026 | 通用 | 工业 | looped transformer, structured residuals, scaling, beyond language, architecture |
+| `Looped Transformers Architecture Training Inference survey.pdf` | Georgia Tech / HUST / VinUniv / Oregon / Rutgers | 2026 | 通用 | 学术 | survey, looped transformers, architecture, training, inference |
+| `FlyingStart Cross-Token Warm Starts Fixed-Point Decoding.pdf` | UIUC / Tübingen / XJTU | 2026 | 通用 | 学术 | fixed-point decoding, warm start, cross-token, recurrent depth, inference speedup |
+| `Late Entry in Looped Language Models.pdf` | NTU / SUTD / 港中文 | 2026 | 通用 | 学术 | late entry, looped LM, depth, compute allocation, inference |
+| `Latent Lattice Language Models.pdf` | Adobe | 2026 | 通用 | 工业 | latent lattice, language model, looped architecture, latent computation, reasoning |
+| `Architectures and KV Replay for Depth-Recurrent LMs.pdf` | NXAI / JKU Linz | 2026 | 通用 | 工业 | depth-recurrent LM, KV replay, architecture, inference, cache |
+| `Rectified Looped Transformer.pdf` | 清华 | 2026 | 通用 | 学术 | rectified looped transformer, state magnitude, perturbation, stability, language modeling |
+| `Looping Deeper Without Growing the KV Cache.pdf` | UCSD / 清华 / 南大 | 2026 | 通用 | 学术 | KV cache, deeper looping, memory efficiency, looped LM, inference |
+| `Depth as a Candidate Source Portfolio Alloc Recurrent Test-Time.pdf` | 学术 | 2026 | 通用 | 学术 | test-time scaling, depth selection, portfolio allocation, recurrent depth, candidate sources |
+| `Best-of-Depth Learning Exploratory Dynamics Looped Transformers.pdf` | 东京大学 | 2026 | 通用 | 学术 | best-of-depth, exploratory dynamics, looped transformer, depth selection, learning |
+| `CopyLoop Fast Looped Transformer Decoding.pdf` | DualverseAI | 2026 | 通用 | 工业 | decoding, context copying, shallow screening, looped transformer, speculative |
+| `LoopFold Parallelizing Recurrent Depth in Looped Transformers.pdf` | 上交 / 中山 / 上海创智学院 | 2026 | 通用 | 学术 | parallel decoding, recurrent depth, loop folding, pipelining, looped transformer |
+| `StateLoop Persistent State for Looped Transformers.pdf` | 上交 / 中山 / 上海创智学院 | 2026 | 通用 | 学术 | persistent state, looped transformer, recurrent state, inference, memory |
+| `PackLoop Row-Packed Self-Speculative Decoding.pdf` | UIUC 等 | 2026 | 通用 | 学术 | self-speculative decoding, row packing, concurrency, looped LM, serving |
+| `LoopSkim Lossless Multi-Depth Speculative Decoding.pdf` | 浙大 | 2026 | 通用 | 学术 | speculative decoding, multi-depth, lossless, looped LM, inference |
+| `What Sets the Serving Speed of Looped LMs.pdf` | Tübingen / XJTU / UIUC 等 | 2026 | 通用 | 学术 | serving speed, inference latency, looped LM, throughput, analysis |
+| `When Does Adaptive Halting Win Selection Rules.pdf` | Aston University | 2026 | 通用 | 学术 | adaptive halting, early exit, selection rules, recurrent computation, looped LM |
+| `WaveFront Decoding Parallelized Self-Speculative.pdf` | 首尔大学 | 2026 | 通用 | 学术 | wavefront decoding, parallel decoding, self-speculative, looped LM, inference |
+| `Depth-adaptive Inference Continuous Depth Batching.pdf` | TUM / Imperial / Potsdam | 2026 | 通用 | 学术 | depth-adaptive inference, continuous batching, serving, looped LM, throughput |
+| `DLA Decomposed Latent Attention for Looped LMs.pdf` | 华为 / 北大 / 北京信息科技大学 | 2026 | 通用 | 工业 | latent attention, decomposed attention, looped LM, architecture, efficiency |
+| `LoopVQ Sub 1-bit KV Cache Quantization Looped Transformers.pdf` | 首尔大学 | 2026 | 通用 | 学术 | KV cache quantization, sub-1-bit, looped transformer, memory, inference |
+| `LoopKV Loop-Aware KV Cache Compression.pdf` | Harvard / UCSD / UChicago | 2026 | 通用 | 学术 | KV cache compression, loop-aware, quantization, looped transformer, serving |
+| `Where KV-Cache Error Lives in Looped LMs.pdf` | Tübingen / XJTU / UIUC 等 | 2026 | 通用 | 学术 | KV cache, error analysis, quantization, looped LM, layer sensitivity |
+| `Recency Is the Wrong Axis Windowed Deepest-Plane KV.pdf` | Tübingen / XJTU / 浙理工 等 | 2026 | 通用 | 学术 | KV cache eviction, windowed attention, deepest plane, looped LM, long context |
+| `LoopQuant Post-Training Quantization Looped Transformers.pdf` | 北大 | 2026 | 通用 | 学术 | post-training quantization, looped transformer, low-bit, efficiency, inference |
+| `Hybrid Latent Attention for Looped LMs.pdf` | Virginia Tech / 独立研究者 | 2026 | 通用 | 学术 | latent attention, hybrid attention, looped LM, KV cache, efficiency |
+| `Loopy Low-Bit Quantization Framework Looped LMs.pdf` | 港科大 / 昆山杜克 | 2026 | 通用 | 学术 | low-bit quantization, looped LM, quantization framework, memory, inference |
+| `Memory-Efficient Looped Transformer Decoupling Compute Memory.pdf` | Qualcomm AI Research | 2026 | 通用 | 工业 | memory efficiency, looped transformer, compute-memory decoupling, inference, architecture |
+| `Cross-Loop Query Handoff Ouro Two-Hop Retrieval.pdf` | UBC | 2026 | 通用 | 学术 | cross-loop query handoff, retrieval, two-hop, Ouro, looped LM |
+| `Copied Mixed or Computed Testing Latent Intermediate Values.pdf` | 独立研究者 | 2026 | 通用 | 学术 | latent computation, intermediate values, interpretability, looped LM, probing |
+| `Monitoring latent reasoning in looped language models.pdf` | 三星 AI Center / 波兰科学院 / 华沙大学 | 2026 | 通用 | 工业 | latent reasoning, monitoring, probing, looped LM, interpretability |
+| `Running Fewer Loops Removes Refusal Behaviour.pdf` | USC | 2026 | 通用 | 学术 | refusal behavior, loop count, safety, looped LM, inference |
+| `Operational Proto-Introspection in Looped LMs.pdf` | 独立研究者 | 2026 | 通用 | 学术 | introspection, probing, hidden states, looped LM, correctness prediction |
+| `CHASE Cache-Hole-Adapted Skip Exit Looped SSM.pdf` | 立教大学 / 东京大学 | 2026 | 通用 | 学术 | state space model, cache hole, skip exit, looped SSM, inference |
+| `LT2 Linear-Time Looped Transformers.pdf` | Rice / Apple / UCSC / CMU | 2026 | 通用 | 工业 | linear-time, looped transformer, efficiency, architecture, long context |
+| `Specialized LLMs for Markovian Reasoning Dual-Loop.pdf` | 河南大学 / 国防科大 | 2026 | 通用 | 学术 | Markovian reasoning, dual-loop, specialized LLM, architecture, reasoning |
+| `Language Models Manufacture and Scale Looped Transformers Weight Rewriting.pdf` | UIUC / Harvard / Princeton / Stanford / MIT 等 | 2026 | 通用 | 学术 | weight rewriting, looped transformer, scaling, model manufacturing, architecture |
+
+---
+
+## 11. 阅读路径建议
 
 ### 🚀 想入门 GR 主线（2 小时）
 1. `Actions Speak Louder...` (HSTU)：先建立"把推荐当序列生成"的心智模型
